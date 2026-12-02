@@ -7,3 +7,10 @@ class Car(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class LoginAttempt(models.Model):
+    key = models.CharField(max_length=64, primary_key=True)
+    window_started_at = models.DateTimeField(db_index=True)
+    failures = models.PositiveSmallIntegerField(default=0)
+    blocked_reported = models.BooleanField(default=False)

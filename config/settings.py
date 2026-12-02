@@ -16,8 +16,15 @@ def required(name):
 
 SECRET_KEY = required("DJANGO_SECRET_KEY")
 DEBUG = False
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 ROOT_URLCONF = "config.urls"
+LOGIN_URL = "login"
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
 WSGI_APPLICATION = "config.wsgi.application"
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes",
@@ -43,7 +50,8 @@ DATABASES = {"default": {
     "ENGINE": "django.db.backends.postgresql",
     "NAME": "drivepoint", "USER": "drivepoint",
     "PASSWORD": required("DB_PASSWORD"),
-    "HOST": "127.0.0.1", "PORT": "5433",
+    "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
+    "PORT": os.environ.get("DB_PORT", "5433"),
     "OPTIONS": {"connect_timeout": 3},
 }}
 LANGUAGE_CODE = "ru-ru"
@@ -53,7 +61,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-# Только локальный HTTP. Внешнее размещение требует HTTPS и Secure-cookie.
-SESSION_COOKIE_SECURE = False
-CSRF_COOKIE_SECURE = False
+# По умолчанию используется локальный HTTP; для HTTPS включите Secure-cookie.
+SESSION_COOKIE_SECURE = os.environ.get("DJANGO_SECURE_COOKIES") == "1"
+CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
 DATA_UPLOAD_MAX_MEMORY_SIZE = 65536

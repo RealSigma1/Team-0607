@@ -7,6 +7,13 @@
 </head>
 <body>
   <h1>DrivePoint</h1>
+  <nav>
+    {% if user.is_authenticated %}
+      <a href="{% url 'account' %}">Личный кабинет</a>
+    {% else %}
+      <a href="{% url 'login' %}">Войти</a>
+    {% endif %}
+  </nav>
   <p>Учебный сервис проката автомобилей.</p>
   <h2>Каталог</h2>
   <ul>

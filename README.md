@@ -15,7 +15,25 @@
 - [Вклад участников](CONTRIBUTIONS.md)
 - [Использование ИИ](AI_USAGE.md)
 
-## Текущая стадия
+## Запуск в Compose
+
+Создайте локальный `.env` по [инструкции](PROJECT.md#локальные-секреты).
+
+```sh
+docker compose up --build --wait
+docker compose exec app python manage.py create_demo_user customer-a client
+docker compose exec app python manage.py create_demo_user customer-b client
+docker compose exec app python manage.py create_demo_user operator dispatcher
+```
+
+Пароли вводятся в терминале. Вход: `http://127.0.0.1:8000/login/`.
+Проверка стенда: `/health/`. Остановка: `docker compose down`.
+
+[CI](.github/workflows/verification.yml) собирает стенд, запускает тесты на
+PostgreSQL, проверяет файлы и историю Git на секреты и сканирует образ.
+Отчёты и идентификаторы коммита и образа сохраняются в артефакте запуска.
+
+## Состояние на EK1
 
 Комплект содержит исходники основы: Django, PostgreSQL, миграцию автомобиля,
 HTML-каталог и /health/. Основа проверена M2 на Ubuntu с реальной PostgreSQL;
