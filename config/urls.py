@@ -12,6 +12,7 @@ urlpatterns = [
     path("logout/", sign_out, name="logout"),
     path("account/", account, name="account"),
     path("dispatcher/", dispatcher, name="dispatcher"),
+    path("dispatcher/cars/<int:pk>/status/", rental_views.car_status, name="car-status"),
     path("bookings/", rental_views.my_bookings, name="my-bookings"),
     path("bookings/search/", booking_views.search, name="booking-search"),
     path("bookings/new/<int:pk>/", booking_views.create, name="booking-create"),

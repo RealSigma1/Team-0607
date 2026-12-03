@@ -8,6 +8,10 @@
   <ul>{% for rental in rentals %}
     <li>{{ rental.booking.car }} — <a href="{% url 'rental-confirm' rental.pk %}">Подтвердить возврат №{{ rental.pk }}</a></li>
   {% empty %}<li>Нет автомобилей, ожидающих осмотра.</li>{% endfor %}</ul>
+  <h2>Состояние автомобилей</h2>
+  <ul>{% for car in cars %}
+    <li><a href="{% url 'car-status' car.pk %}">{{ car.inventory_code }} {{ car.name }}</a>: {{ car.get_status_display }}</li>
+  {% empty %}<li>Нет доступных операций.</li>{% endfor %}</ul>
   <a href="{% url 'account' %}">Личный кабинет</a>
 </body>
 </html>

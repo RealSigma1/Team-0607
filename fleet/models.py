@@ -83,9 +83,18 @@ class Rental(models.Model):
 
 class AuditEvent(models.Model):
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
-    booking = models.ForeignKey(Booking, on_delete=models.PROTECT)
+    booking = models.ForeignKey(Booking, null=True, blank=True, on_delete=models.PROTECT)
+    car = models.ForeignKey(Car, null=True, blank=True, on_delete=models.PROTECT)
     action = models.CharField(max_length=32)
     occurred_at = models.DateTimeField(auto_now_add=True)
     before = models.JSONField()
     after = models.JSONField()
     reason = models.CharField(max_length=500, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(Q(booking__isnull=False, car__isnull=True) | Q(booking__isnull=True, car__isnull=False)),
+                name="audit_exactly_one_subject",
+            ),
+        ]

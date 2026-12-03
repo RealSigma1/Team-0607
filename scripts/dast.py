@@ -170,6 +170,10 @@ def exercise(base, fixture, password, proxy=None):
     operator.request(detail, 200, marker="Завершена")
     owner.request(detail, 200, marker="Завершена")
     exercise_bookings(anon, owner, other, operator, fixture)
+    car_status = f'/dispatcher/cars/{fixture["car_id"]}/status/'
+    anon.request(car_status, 302)
+    owner.request(car_status, 403)
+    operator.request(car_status, 200, marker="Состояние автомобиля")
     owner.request("/logout/", 302, {})
     owner.request("/account/", 302)
     return records, secrets_seen

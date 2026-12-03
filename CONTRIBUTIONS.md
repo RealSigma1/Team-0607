@@ -11,6 +11,8 @@
 | Вход, выход и доступ диспетчера | На PostgreSQL прошли 9 тестов. Подтверждены ограничения входа, отзыв сессии, CSRF и проверка роли. Доступ к броням и арендам проверяется после добавления маршрутов. | [Код](fleet/accounts.py), [правила доступа](fleet/access.py), [тесты](fleet/test_accounts.py) |
 | Стенд и проверки | Compose запущен локально. Gitleaks 8.24.3 не нашёл секретов в файлах и доступной истории. После обновления образа Trivy 0.69.3 показал 229 записей, из них 53 HIGH в Debian без указанной исправленной версии и 0 CRITICAL. Прогон GitHub Actions ещё не выполнен. | [Compose](compose.yaml), [CI](.github/workflows/verification.yml) |
 
+| Общий кандидат EK3 | Исправлены предупреждение после пятого отказа и смена статуса автомобиля с аудитом. Локальный Compose: 65 тестов PostgreSQL. Системные сигналы Trivy повторно проверены и разобраны по границе локального стенда. | [F-07, F-09, F-13](FINDINGS.md), [тесты](fleet/test_car_status.py), [CI кандидата](https://github.com/RealSigma1/Team-0607/actions/workflows/verification.yml?query=branch%3AM2+event%3Apush) |
+
 ## M2
 
 Ветка M2 продолжает M3/M1/HW-1; модель Booking и авторство прежних

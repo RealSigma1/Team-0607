@@ -62,9 +62,12 @@ class AccountTests(TestCase):
         start = timezone.now()
         message = "Не удалось войти. Проверьте данные или попробуйте позже."
         with patch("fleet.accounts.timezone.now", return_value=start):
-            for _ in range(5):
-                self.assertContains(self.sign_in(Client(), "customer", "wrong"), message)
-                self.assertContains(self.sign_in(Client(), "unknown", "wrong"), message)
+            with self.assertLogs("fleet.accounts", level="WARNING") as warnings:
+                with self.captureOnCommitCallbacks(execute=True):
+                    for _ in range(5):
+                        self.assertContains(self.sign_in(Client(), "customer", "wrong"), message)
+                        self.assertContains(self.sign_in(Client(), "unknown", "wrong"), message)
+            self.assertEqual(warnings.output, ["WARNING:fleet.accounts:login_failure_threshold_reached"] * 2)
 
         with patch("fleet.accounts.timezone.now", return_value=start + timedelta(minutes=9)):
             with self.assertLogs("fleet.accounts", level="WARNING") as warnings:

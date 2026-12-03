@@ -26,7 +26,7 @@ def operation(function):
                 return function(actor, object_id, *args, **kwargs)
         except (TransitionError, PermissionDenied, Http404):
             # Outside the rolled back transaction; no user supplied text/secrets.
-            logger.warning("rental_denied action=%s actor_id=%s object_id=%s",
+            logger.warning("fleet_operation_denied action=%s actor_id=%s object_id=%s",
                            function.__name__, actor.pk, object_id)
             raise
     return run
@@ -139,3 +139,35 @@ def confirm_return(actor, rental_id, odometer, car_status, reason):
     car.save(update_fields=["status", "odometer"])
     audit(actor, booking, "confirm", before, car, rental, reason.strip())
     return rental
+
+
+@operation
+def change_car_status(actor, car_id, status, reason):
+    require_role(actor, DISPATCHER_GROUP)
+    car = get_locked_car(car_id)
+    allowed = {
+        Car.Status.AVAILABLE: (Car.Status.MAINTENANCE, Car.Status.RETIRED),
+        Car.Status.MAINTENANCE: (Car.Status.AVAILABLE, Car.Status.RETIRED),
+    }
+    if status not in allowed.get(car.status, ()):
+        raise TransitionError("Этот переход состояния недоступен.")
+    if not isinstance(reason, str) or not reason.strip() or len(reason) > 500:
+        raise TransitionError("Укажите причину (до 500 символов).")
+    if status != Car.Status.AVAILABLE and car.bookings.filter(
+        status=Booking.Status.ACTIVE, end__gt=timezone.now(),
+    ).exists():
+        raise TransitionError("Сначала отмените действующие бронирования с указанием причины.")
+    before = {"car": car.status}
+    car.status = status
+    car.save(update_fields=["status"])
+    AuditEvent.objects.create(
+        actor=actor, car=car, action="car_status", before=before,
+        after={"car": car.status}, reason=reason.strip(),
+    )
+
+
+def get_locked_car(car_id):
+    car = Car.objects.select_for_update().filter(pk=car_id).first()
+    if car is None:
+        raise Http404
+    return car

@@ -12,7 +12,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from .access import DISPATCHER_GROUP, role_required
-from .models import LoginAttempt, Rental
+from .models import Car, LoginAttempt, Rental
 
 
 logger = logging.getLogger(__name__)
@@ -53,6 +53,8 @@ def authenticate_with_limit(request, username, password):
 
         attempt.failures += 1
         attempt.save(update_fields=["window_started_at", "failures", "blocked_reported"])
+        if attempt.failures == FAILURE_LIMIT:
+            transaction.on_commit(lambda: logger.warning("login_failure_threshold_reached"))
         return None
 
 
@@ -92,4 +94,5 @@ def account(request):
 @role_required(DISPATCHER_GROUP)
 def dispatcher(request):
     rentals = Rental.objects.filter(status=Rental.Status.INSPECTION).select_related("booking__car")
-    return render(request, "fleet/dispatcher.html", {"rentals": rentals})
+    cars = Car.objects.filter(status__in=[Car.Status.AVAILABLE, Car.Status.MAINTENANCE]).order_by("inventory_code")
+    return render(request, "fleet/dispatcher.html", {"rentals": rentals, "cars": cars})
