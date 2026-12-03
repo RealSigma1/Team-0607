@@ -40,13 +40,13 @@ M2 добавил поиск свободных машин, создание/п�
 Создайте локальный `.env` по [инструкции M3](docs/M3_RUNBOOK.md).
 
 ```sh
-docker compose -p drivepoint-m3 up --build --wait
-docker compose -p drivepoint-m3 exec app python manage.py seed_m3_demo
+docker compose -p drivepoint up --build --wait
+docker compose -p drivepoint exec app python manage.py seed_m3_demo
 ```
 
 Учебный пароль вводится в терминале, логины и ID брони выводит команда.
 Вход: `http://127.0.0.1:8000/login/`. Проверка: `/health/`.
-Остановка: `docker compose -p drivepoint-m3 stop`.
+Остановка: `docker compose -p drivepoint stop`.
 
 [CI](.github/workflows/verification.yml) собирает стенд, запускает тесты на
 PostgreSQL, проверяет файлы и историю Git на секреты и сканирует образ.

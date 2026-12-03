@@ -1,0 +1,880 @@
+{
+  "started_at": "2026-12-03T20:15:13.818448+00:00",
+  "source": {
+    "commit": "d70346cccef26fd4a1b7c6f7872fa3fc3b80cf0a",
+    "working_tree": [],
+    "source_sha256": "79f5fc868982e8c86affbaf077f1874b8451635416cb70e60ddf4184225b1c89",
+    "hash_normalization": "text line endings normalized to LF",
+    "files": {
+      ".dockerignore": "710334f5137c587617cf53bbbbbe8a25636e8b07a146b1e4e0dfd7d0b13a638c",
+      ".github/workflows/verification.yml": "c71d707156e2fa8e21358fa4d200bb3aed588f44fb63793a8baa458b9750f12a",
+      ".gitleaks.toml": "623d2e20ac67b81d9eb363d0e1bf588202f1e0f28811280c6d42d09f1e46bc9e",
+      "Dockerfile": "96126970ebb45e559d5918ba1341ba8e54b494e71c2c901c8f42b68bcb5fbe45",
+      "compose.yaml": "77a085d4d4f586cc988b15c67337ea2f5c328578ab0a92bc09bb0a92392ad9d3",
+      "config/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "config/security_headers.py": "0340998bb968f7b9e6cddf96cd5ed2edc0337b2e714a1adf7b763792c4e9779f",
+      "config/settings.py": "bc735c24c05eea2c3db8176b99edfe6c749a1ab97048d4ce17579dd6e898efa5",
+      "config/test_settings.py": "854bc50cfc2d0407ad5d71b6e2eb115efb5c38c20c35adee2de00bd42d48d08e",
+      "config/urls.py": "d831f230986d306f0ce45a3f3113c9feb2a5b39dca3c2a693717867307c66a0e",
+      "config/wsgi.py": "584e01945c864cac6f342d1e756ec482fb8e220c0f58794f75ed4b5e3203d9a2",
+      "fleet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fleet/access.py": "8fc16c3281c4903598720f62828f9961b11aaec914a98092f6d8922851b6fd87",
+      "fleet/accounts.py": "57370444118e29c87ed755ffefd782b5e8b533d5019bbab156ed1eb7bf62c026",
+      "fleet/booking_forms.py": "8da8c2f40762f6b5e9edc2d2824bd2e18476242eb2340c428ee4282c82577281",
+      "fleet/booking_services.py": "aef91e66fb862919664e45373f6043f7eab788b166c90fa63c2dbf0ad194d753",
+      "fleet/booking_views.py": "18895df7232665d3588c154ed342fe62f19b8bcbbd3684369d7de5ae1f214bdc",
+      "fleet/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fleet/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fleet/management/commands/create_demo_user.py": "3f8e46770cd2d4988a811a2cbe5ca746813d119fe41da9730a6992a085ed1d0f",
+      "fleet/management/commands/seed_m3_demo.py": "5055e8c36e77964e92a98c83577b4e20008976a879aece6d2f8f2851c58e59bd",
+      "fleet/migrations/0001_initial.py": "09adf25d5c8b956d89296f7d84d594ca6e95aa671a92ee2df85dd050467c3ad3",
+      "fleet/migrations/0002_loginattempt.py": "f71622035ad907610a47bde8961ff68d2917bc599d879455742166650c71f17f",
+      "fleet/migrations/0003_car_odometer_car_status_booking_auditevent_rental_and_more.py": "b592ceb07f9b5f2a1fa874f72e4a43c2c5a8d74a7e5871a8d5007a9a90be4f5d",
+      "fleet/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fleet/models.py": "301c307f046f7561b4ff9cb0c2d15a82a1b7a29926d45300827c9f38338d09f2",
+      "fleet/rental_forms.py": "0cd3e7b1c70793265bf86dd1187963d5af8149717af9da478d0a2b2124329e97",
+      "fleet/rental_services.py": "5878b070f617d7d5b412425bb1af8cc464dadbe73a79e1dccb1bf045390edd23",
+      "fleet/rental_views.py": "99880d03659447b4d97b8257492c7ffcc5564da10ce4b83a24dd83d4f833bc42",
+      "fleet/templates/fleet/account.html": "24988e24d2084df34ecce90babbb14e01b9df173e3391b9ff8e19a3b6db8a6d8",
+      "fleet/templates/fleet/booking_cancel.html": "67aab0cead648d08538a8e4e11c0466cbcceb88aa504db20eadb236b00e6bcc3",
+      "fleet/templates/fleet/booking_create.html": "da999763caf52129ce8c9d521cf438ea06a01cf1a4d02f9f2850f1f45b098950",
+      "fleet/templates/fleet/booking_detail.html": "bb08defe0de86a5cf5bbe40c280243e5683b61ede04cf6ade8aec43f1ef9c89b",
+      "fleet/templates/fleet/booking_search.html": "12ce51df986e30dc4e1fe2258aead16dbe1d625492c9f96c7f04ac8467f3c9ea",
+      "fleet/templates/fleet/bookings.html": "1abb534988acebee7fbf01ec82c3b2fe922b7dcfd95b1a05ce5843b8a314a219",
+      "fleet/templates/fleet/catalog.html": "596fd2769dc44af82cdd60ecff682c38c43893b4481db622678d83528691c407",
+      "fleet/templates/fleet/dispatcher.html": "0ed91575272da4a9db5ebc02f8d0dfedf54a21edba7b1cc611d61aded27ec7d3",
+      "fleet/templates/fleet/dispatcher_bookings.html": "06f1526ed94650fbc945fa2b2c4663ca311194b839ebcbd5fe131e84bd36cb08",
+      "fleet/templates/fleet/login.html": "fb4bd1b0ccee0619e5fdf296949c5029cba95f7934723dd0617a4389c27bef08",
+      "fleet/templates/fleet/rental_detail.html": "84c0cf44aad28ed8b15d582c3fac555cd0c90c51832fc4e1985e0e4ed32fcf1d",
+      "fleet/templates/fleet/rental_form.html": "21b94a5759a18e54bc66a191686625825af58648fe70af8bd50e2800d79e2222",
+      "fleet/templates/fleet/rental_start.html": "006fcb16459b4a1b3ab218f8d70069f11a3493cd8cd7217e6bc8c4fe6d1331b6",
+      "fleet/test_accounts.py": "285bffb19cfa29cb1f9db03d9863fb2988dd8bd57db6e9b51e077e6fada75cff",
+      "fleet/test_bookings.py": "aa6e0b72b8d24e18ad4ae1e4a04a6aac50e4e6553bf1d927f4f35b70879d70c0",
+      "fleet/test_rentals.py": "65bc91b944b41d11581072d142cb8b9c85d5c7d53eb00280716b29cdae97d694",
+      "fleet/tests.py": "2ffa5b87703953e4231df297c8cc52a372e82248e80d1f155debfe891437f1be",
+      "fleet/views.py": "26495aea4baffab8d720a335b87d9ddbb01994a66a556570eda887c9eb7dbb71",
+      "manage.py": "2a775e670dc018ee0e8aaca8ef19ccbad5321358674694530a346222ad2c0f44",
+      "requirements.in": "75eb653524af44fd286cbe65e7151e95db5c97e99f21b3b174c4d192309da7fa",
+      "requirements.txt": "220fbf78d27d8406a09e3104053fac2931731d1c7daac4d3f5bf4f06c071fa0c",
+      "scripts/dast.py": "492831b75d5640e431b904251aaeb2b0c1f7256f1f5bbccd0ff6b6fc74e54b7a",
+      "scripts/evidence.py": "f2b9fc4d4dcfb94bea9f706e00423f1214a57e50785e4ffd4584a3b5789f50e7",
+      "scripts/verify_m3.py": "f73a9fd5edb939829253e56c31285ac44aab900258cfa6f0f2045724d98a4732",
+      "zap/scope.json": "c5ef756e0eeb65fe6f37d64822e669893a633f03bb4cd1a4baf033ca1c586aa4"
+    }
+  },
+  "clean_archive": true,
+  "checks": [
+    {
+      "label": "Django system check",
+      "command": [
+        "exec",
+        "-T",
+        "app",
+        "python",
+        "manage.py",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "System check identified no issues (0 silenced).\n",
+      "stderr": ""
+    },
+    {
+      "label": "Migration consistency",
+      "command": [
+        "exec",
+        "-T",
+        "app",
+        "python",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "stdout": "No changes detected\n",
+      "stderr": ""
+    },
+    {
+      "label": "PostgreSQL tests",
+      "command": [
+        "exec",
+        "-T",
+        "app",
+        "python",
+        "manage.py",
+        "test",
+        "fleet",
+        "-v",
+        "2"
+      ],
+      "exit_code": 0,
+      "stdout": "Found 62 test(s).\nOperations to perform:\n  Apply all migrations: auth, contenttypes, fleet, sessions\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0001_initial... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying fleet.0001_initial... OK\n  Applying fleet.0002_loginattempt... OK\n  Applying fleet.0003_car_odometer_car_status_booking_auditevent_rental_and_more... OK\n  Applying sessions.0001_initial... OK\nSystem check identified no issues (0 silenced).\n",
+      "stderr": "Creating test database for alias 'default' ('test_drivepoint')...\ntest_dispatcher_page_requires_explicit_role (fleet.test_accounts.AccountTests.test_dispatcher_page_requires_explicit_role) ... role_denied actor_id=1 object_id=None required=dispatcher\nok\ntest_login_limit_uses_original_window_and_applies_to_unknown_names (fleet.test_accounts.AccountTests.test_login_limit_uses_original_window_and_applies_to_unknown_names) ... ok\ntest_logout_requires_csrf_and_invalidates_the_server_session (fleet.test_accounts.AccountTests.test_logout_requires_csrf_and_invalidates_the_server_session) ... ok\ntest_anonymous_and_dispatcher_cannot_use_client_operations (fleet.test_bookings.BookingHttpTests.test_anonymous_and_dispatcher_cannot_use_client_operations) ... role_denied actor_id=5 object_id=None required=client\nrole_denied actor_id=5 object_id=1 required=client\nrole_denied actor_id=5 object_id=1 required=client\nrole_denied actor_id=5 object_id=1 required=client\nok\ntest_client_cannot_cancel_as_dispatcher_and_reason_is_mandatory (fleet.test_bookings.BookingHttpTests.test_client_cannot_cancel_as_dispatcher_and_reason_is_mandatory) ... role_denied actor_id=6 object_id=None required=dispatcher\nrole_denied actor_id=6 object_id=2 required=dispatcher\nok\ntest_creation_ignores_forged_owner_car_status_and_role (fleet.test_bookings.BookingHttpTests.test_creation_ignores_forged_owner_car_status_and_role) ... ok\ntest_csrf_required_for_create_and_both_cancellation_routes (fleet.test_bookings.BookingHttpTests.test_csrf_required_for_create_and_both_cancellation_routes) ... ok\ntest_database_failure_during_initial_object_lookup_also_has_safe_503 (fleet.test_bookings.BookingHttpTests.test_database_failure_during_initial_object_lookup_also_has_safe_503) ... ok\ntest_database_failure_has_safe_response_and_no_partial_booking (fleet.test_bookings.BookingHttpTests.test_database_failure_has_safe_response_and_no_partial_booking) ... ok\ntest_get_forms_leave_all_objects_unchanged (fleet.test_bookings.BookingHttpTests.test_get_forms_leave_all_objects_unchanged) ... ok\ntest_invalid_form_and_conflict_do_not_create_records (fleet.test_bookings.BookingHttpTests.test_invalid_form_and_conflict_do_not_create_records) ... booking_validation_denied actor_id=24 car_id=9\nbooking_validation_denied actor_id=24 car_id=9\nbooking_validation_denied actor_id=24 car_id=9\nbooking_validation_denied actor_id=24 car_id=9\nbooking_denied action=create actor_id=24 car_id=9\nok\ntest_other_client_cannot_read_or_cancel_owner_booking (fleet.test_bookings.BookingHttpTests.test_other_client_cannot_read_or_cancel_owner_booking) ... owner_denied actor_id=28 object_id=9\nowner_denied actor_id=28 object_id=9\nowner_denied actor_id=28 object_id=9\nok\ntest_owner_can_find_create_read_and_cancel_a_booking (fleet.test_bookings.BookingHttpTests.test_owner_can_find_create_read_and_cancel_a_booking) ... ok\ntest_saved_dispatcher_cancellation_reason_is_displayed_as_text (fleet.test_bookings.BookingHttpTests.test_saved_dispatcher_cancellation_reason_is_displayed_as_text) ... ok\ntest_search_filters_name_and_treats_sql_like_text_literally (fleet.test_bookings.BookingHttpTests.test_search_filters_name_and_treats_sql_like_text_literally) ... ok\ntest_search_rejects_an_overlong_name_without_writing (fleet.test_bookings.BookingHttpTests.test_search_rejects_an_overlong_name_without_writing) ... booking_validation_denied action=search actor_id=39\nok\ntest_user_text_is_escaped_in_car_name (fleet.test_bookings.BookingHttpTests.test_user_text_is_escaped_in_car_name) ... ok\ntest_adjacent_intervals_are_accepted_but_containing_overlap_is_not (fleet.test_bookings.BookingServiceTests.test_adjacent_intervals_are_accepted_but_containing_overlap_is_not) ... booking_denied action=create actor_id=45 car_id=17\nok\ntest_bad_intervals_rejected_without_writes_including_direct_service_calls (fleet.test_bookings.BookingServiceTests.test_bad_intervals_rejected_without_writes_including_direct_service_calls) ... booking_denied action=create actor_id=48 car_id=18\nbooking_denied action=create actor_id=48 car_id=18\nbooking_denied action=create actor_id=48 car_id=18\nbooking_denied action=create actor_id=48 car_id=18\nbooking_denied action=create actor_id=48 car_id=18\nbooking_denied action=create actor_id=48 car_id=18\nbooking_denied action=create actor_id=48 car_id=18\nbooking_denied action=create actor_id=48 car_id=18\nbooking_denied action=create actor_id=48 car_id=18\nok\ntest_cancellation_rejects_repeated_used_and_completed_transitions (fleet.test_bookings.BookingServiceTests.test_cancellation_rejects_repeated_used_and_completed_transitions) ... booking_denied action=cancel actor_id=51 booking_id=16\nbooking_denied action=cancel actor_id=51 booking_id=17\nbooking_denied action=cancel actor_id=51 booking_id=18\nok\ntest_cancelled_and_completed_intervals_do_not_reserve_the_calendar (fleet.test_bookings.BookingServiceTests.test_cancelled_and_completed_intervals_do_not_reserve_the_calendar) ... ok\ntest_create_cancel_and_rebook_frees_the_interval (fleet.test_bookings.BookingServiceTests.test_create_cancel_and_rebook_frees_the_interval) ... ok\ntest_created_booking_passes_the_complete_rental_lifecycle (fleet.test_bookings.BookingServiceTests.test_created_booking_passes_the_complete_rental_lifecycle) ... ok\ntest_creation_and_cancellation_roll_back_when_audit_cannot_be_saved (fleet.test_bookings.BookingServiceTests.test_creation_and_cancellation_roll_back_when_audit_cannot_be_saved) ... ok\ntest_dispatcher_cancellation_requires_reason_and_records_full_audit (fleet.test_bookings.BookingServiceTests.test_dispatcher_cancellation_requires_reason_and_records_full_audit) ... booking_denied action=cancel actor_id=68 booking_id=27\nbooking_denied action=cancel actor_id=68 booking_id=27\nbooking_denied action=cancel actor_id=68 booking_id=27\nok\ntest_dispatcher_cancels_future_booking_before_confirming_maintenance (fleet.test_bookings.BookingServiceTests.test_dispatcher_cancels_future_booking_before_confirming_maintenance) ... rental_denied action=confirm_return actor_id=71 object_id=2\nok\ntest_every_unavailable_car_state_rejects_stale_search_results (fleet.test_bookings.BookingServiceTests.test_every_unavailable_car_state_rejects_stale_search_results) ... booking_denied action=create actor_id=72 car_id=26\nbooking_denied action=create actor_id=72 car_id=26\nbooking_denied action=create actor_id=72 car_id=26\nbooking_denied action=create actor_id=72 car_id=26\nok\ntest_exactly_24_hours_is_accepted (fleet.test_bookings.BookingServiceTests.test_exactly_24_hours_is_accepted) ... ok\ntest_overlapping_active_and_used_bookings_block_creation (fleet.test_bookings.BookingServiceTests.test_overlapping_active_and_used_bookings_block_creation) ... booking_denied action=create actor_id=79 car_id=28\nbooking_denied action=create actor_id=79 car_id=28\nok\ntest_service_checks_roles_and_owner_even_without_a_view (fleet.test_bookings.BookingServiceTests.test_service_checks_roles_and_owner_even_without_a_view) ... owner_denied actor_id=82 object_id=33\nok\ntest_audit_failure_rolls_back_every_transition (fleet.test_rentals.LifecycleTests.test_audit_failure_rolls_back_every_transition) ... ok\ntest_bad_odometer_and_inspection_do_not_change_state (fleet.test_rentals.LifecycleTests.test_bad_odometer_and_inspection_do_not_change_state) ... rental_denied action=return_rental actor_id=87 object_id=5\nrental_denied action=return_rental actor_id=87 object_id=5\nrental_denied action=return_rental actor_id=87 object_id=5\nrental_denied action=return_rental actor_id=87 object_id=5\nrental_denied action=return_rental actor_id=87 object_id=5\nrental_denied action=return_rental actor_id=87 object_id=5\nrental_denied action=confirm_return actor_id=89 object_id=5\nrental_denied action=confirm_return actor_id=89 object_id=5\nrental_denied action=confirm_return actor_id=89 object_id=5\nok\ntest_complete_lifecycle_and_audit (fleet.test_rentals.LifecycleTests.test_complete_lifecycle_and_audit) ... ok\ntest_confirm_before_return_is_rejected (fleet.test_rentals.LifecycleTests.test_confirm_before_return_is_rejected) ... rental_denied action=confirm_return actor_id=95 object_id=7\nok\ntest_late_return_inspection_and_adjacent_booking (fleet.test_rentals.LifecycleTests.test_late_return_inspection_and_adjacent_booking) ... rental_denied action=start_rental actor_id=97 object_id=39\nrental_denied action=start_rental actor_id=97 object_id=39\nok\ntest_maintenance_requires_cancellation_of_future_bookings (fleet.test_rentals.LifecycleTests.test_maintenance_requires_cancellation_of_future_bookings) ... rental_denied action=confirm_return actor_id=101 object_id=10\nok\ntest_repeat_each_transition_has_no_effect (fleet.test_rentals.LifecycleTests.test_repeat_each_transition_has_no_effect) ... rental_denied action=start_rental actor_id=102 object_id=42\nrental_denied action=return_rental actor_id=102 object_id=11\nrental_denied action=confirm_return actor_id=104 object_id=11\nok\ntest_service_checks_owner_and_role (fleet.test_rentals.LifecycleTests.test_service_checks_owner_and_role) ... owner_denied actor_id=106 object_id=43\nrental_denied action=start_rental actor_id=106 object_id=43\nrental_denied action=start_rental actor_id=107 object_id=43\nrental_denied action=return_rental actor_id=106 object_id=12\nrental_denied action=confirm_return actor_id=105 object_id=12\nok\ntest_start_rejects_cancelled_used_completed_and_closed_window (fleet.test_rentals.LifecycleTests.test_start_rejects_cancelled_used_completed_and_closed_window) ... rental_denied action=start_rental actor_id=108 object_id=44\nrental_denied action=start_rental actor_id=108 object_id=44\nrental_denied action=start_rental actor_id=108 object_id=44\nrental_denied action=start_rental actor_id=108 object_id=44\nrental_denied action=start_rental actor_id=108 object_id=44\nok\ntest_unavailable_car_rejects_start (fleet.test_rentals.LifecycleTests.test_unavailable_car_rejects_start) ... rental_denied action=start_rental actor_id=111 object_id=45\nrental_denied action=start_rental actor_id=111 object_id=45\nrental_denied action=start_rental actor_id=111 object_id=45\nrental_denied action=start_rental actor_id=111 object_id=45\nok\ntest_anonymous_cannot_open_private_routes (fleet.test_rentals.RentalHttpTests.test_anonymous_cannot_open_private_routes) ... ok\ntest_create_demo_user_validates_after_password_is_available (fleet.test_rentals.RentalHttpTests.test_create_demo_user_validates_after_password_is_available) ... ok\ntest_csrf_required_for_start_return_and_confirmation (fleet.test_rentals.RentalHttpTests.test_csrf_required_for_start_return_and_confirmation) ... ok\ntest_database_failure_has_safe_503_and_rolls_back (fleet.test_rentals.RentalHttpTests.test_database_failure_has_safe_503_and_rolls_back) ... ok\ntest_get_and_invalid_posts_leave_state_unchanged (fleet.test_rentals.RentalHttpTests.test_get_and_invalid_posts_leave_state_unchanged) ... rental_validation_denied action=return actor_id=127 object_id=15\nrental_validation_denied action=return actor_id=127 object_id=15\nrental_validation_denied action=return actor_id=127 object_id=15\nrental_validation_denied action=return actor_id=127 object_id=15\nok\ntest_owner_can_complete_workflow_and_other_user_cannot_read_or_write (fleet.test_rentals.RentalHttpTests.test_owner_can_complete_workflow_and_other_user_cannot_read_or_write) ... owner_denied actor_id=131 object_id=16\nowner_denied actor_id=131 object_id=16\nowner_denied actor_id=131 object_id=51\nowner_denied actor_id=131 object_id=16\nrole_denied actor_id=131 object_id=16 required=dispatcher\nok\ntest_security_headers_cover_public_private_and_error_responses (fleet.test_rentals.RentalHttpTests.test_security_headers_cover_public_private_and_error_responses) ... ok\ntest_catalog_reads_saved_car_and_escapes_html (fleet.tests.FoundationTests.test_catalog_reads_saved_car_and_escapes_html) ... ok\ntest_health_rejects_post_with_csrf_check_and_at_handler (fleet.tests.FoundationTests.test_health_rejects_post_with_csrf_check_and_at_handler) ... ok\ntest_health_uses_database (fleet.tests.FoundationTests.test_health_uses_database) ... ok\ntest_unavailable_database_has_safe_response (fleet.tests.FoundationTests.test_unavailable_database_has_safe_response) ... ok\ntest_unknown_path_has_no_debug_traceback (fleet.tests.FoundationTests.test_unknown_path_has_no_debug_traceback) ... ok\ntest_parallel_failures_share_a_single_limit (fleet.test_accounts.LoginConcurrencyTests.test_parallel_failures_share_a_single_limit) ... login_attempt_blocked\nok\ntest_two_independent_connections_accept_adjacent_intervals (fleet.test_bookings.BookingConcurrencyTests.test_two_independent_connections_accept_adjacent_intervals) ... ok\ntest_two_independent_connections_cannot_book_overlapping_intervals (fleet.test_bookings.BookingConcurrencyTests.test_two_independent_connections_cannot_book_overlapping_intervals) ... booking_denied action=create actor_id=140 car_id=49\nok\ntest_waiting_creation_checks_clock_after_acquiring_the_car_lock (fleet.test_bookings.BookingConcurrencyTests.test_waiting_creation_checks_clock_after_acquiring_the_car_lock) ... booking_denied action=create actor_id=144 car_id=50\nok\ntest_waiting_creation_reads_newly_committed_booking (fleet.test_bookings.BookingConcurrencyTests.test_waiting_creation_reads_newly_committed_booking) ... booking_denied action=create actor_id=147 car_id=51\nok\ntest_waiting_creation_rechecks_committed_car_state (fleet.test_bookings.BookingConcurrencyTests.test_waiting_creation_rechecks_committed_car_state) ... booking_denied action=create actor_id=150 car_id=52\nok\ntest_clock_is_checked_after_waiting_for_car_lock (fleet.test_rentals.RentalConcurrencyTests.test_clock_is_checked_after_waiting_for_car_lock) ... rental_denied action=start_rental actor_id=152 object_id=57\nok\ntest_concurrent_confirm_and_start_use_current_inspection_state (fleet.test_rentals.RentalConcurrencyTests.test_concurrent_confirm_and_start_use_current_inspection_state) ... rental_denied action=start_rental actor_id=156 object_id=59\nok\ntest_two_independent_connections_start_exactly_one_rental (fleet.test_rentals.RentalConcurrencyTests.test_two_independent_connections_start_exactly_one_rental) ... rental_denied action=start_rental actor_id=158 object_id=60\nok\ntest_waiting_start_sees_committed_inspection (fleet.test_rentals.RentalConcurrencyTests.test_waiting_start_sees_committed_inspection) ... ok\n\n----------------------------------------------------------------------\nRan 62 tests in 22.073s\n\nOK\nDestroying test database for alias 'default' ('test_drivepoint')...\n"
+    }
+  ],
+  "archive_sha256": "2ba989fe3cfe871f2b6d1ad738d2b6004004eff7331a589f560cfa8c456b514e",
+  "project": "drivepoint-m3-clean-696e3d42",
+  "app_image": "sha256:6f4b3c06d062aadbea05e54aae6465fa7501b4887e28de503e463d7ed7b76ec4",
+  "postgres_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "runtime_versions": "3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]\n5.2.18",
+  "http_checks": [
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/health/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/account/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/dispatcher/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/bookings/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/login/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/login/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/account/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/login/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/login/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/account/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/login/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/login/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/account/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/1/start/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/1/start/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/1/start/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/bookings/1/start/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/dispatcher/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/1/start/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/1/start/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/rentals/1/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/rentals/1/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/rentals/1/return/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/1/confirm/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/rentals/1/confirm/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/1/confirm/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/rentals/1/return/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/1/return/",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/1/return/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/1/return/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/1/return/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/1/return/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/dispatcher/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/rentals/1/confirm/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/1/confirm/",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/1/confirm/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/1/confirm/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/1/confirm/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/rentals/1/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/rentals/1/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/bookings/search/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/bookings/new/1/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-03T22%3A16&end=2026-12-03T23%3A16",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/new/1/?start=2026-12-03T22%3A16&end=2026-12-03T23%3A16",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/bookings/new/1/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/new/1/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-03T22%3A16&end=2026-12-03T23%3A16",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-03T23%3A16&end=2026-12-03T22%3A16",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/new/1/",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/new/1/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/2/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/2/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/2/cancel/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/bookings/2/cancel/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/bookings/2/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/2/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/new/1/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-03T22%3A16&end=2026-12-03T23%3A16",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/2/cancel/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/2/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/2/cancel/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/2/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/2/cancel/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/2/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/2/cancel/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-03T22%3A16&end=2026-12-03T23%3A16",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/bookings/new/1/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/3/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/3/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/dispatcher/bookings/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/dispatcher/bookings/3/cancel/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/dispatcher/bookings/3/cancel/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/dispatcher/bookings/3/cancel/",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/3/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/dispatcher/bookings/3/cancel/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/3/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/dispatcher/bookings/3/cancel/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/3/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/dispatcher/bookings/3/cancel/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/logout/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/account/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    }
+  ],
+  "status": "passed",
+  "completed_at": "2026-12-03T20:16:36.150821+00:00"
+}
