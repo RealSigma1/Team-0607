@@ -35,8 +35,26 @@ jobs:
           docker compose exec -T app python manage.py check 2>&1 | tee evidence/django-check.log
           docker compose exec -T app python manage.py makemigrations --check --dry-run 2>&1 | tee evidence/migrations.log
           docker compose exec -T app python manage.py test -v 2 2>&1 | tee evidence/tests.log
-      - name: Verify the M3 lifecycle through authenticated passive DAST
+      - name: Verify booking and rental routes through authenticated passive DAST
         run: python3 scripts/dast.py --project drivepoint-ci --output evidence/dast
+      - uses: actions/setup-python@v6
+        if: always() && !cancelled()
+        with:
+          python-version: '3.13'
+      - name: Prepare separate application and security environments
+        if: always() && !cancelled()
+        run: |
+          python3 -m venv --without-pip "$RUNNER_TEMP/drivepoint-app"
+          python3 -m venv "$RUNNER_TEMP/drivepoint-security"
+          "$RUNNER_TEMP/drivepoint-security/bin/python" -m pip install -r requirements-security.txt
+          "$RUNNER_TEMP/drivepoint-security/bin/python" -m pip --python "$RUNNER_TEMP/drivepoint-app/bin/python" install -r requirements.txt
+      - name: Run SAST, dependency audit and CycloneDX SBOM
+        if: always() && !cancelled()
+        run: |
+          python3 scripts/verify_m2_security.py \
+            --tool-python "$RUNNER_TEMP/drivepoint-security/bin/python" \
+            --app-python "$RUNNER_TEMP/drivepoint-app/bin/python" \
+            --output evidence/m2-security
       - name: Check Git history and current files for secrets
         if: always() && !cancelled()
         run: |
