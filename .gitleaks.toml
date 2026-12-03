@@ -11,7 +11,7 @@ id = "generic-api-key"
   condition = "AND"
   regexTarget = "line"
   regexes = ['''^\s*"fleet/access\.py":\s*"[a-f0-9]{64}"[,]?\s*$''']
-  paths = ['''(^|/)(evidence/dast/run\.json|reports/m3/.*\.json|reports/m2/(clean-stand\.json|dast/run\.json))$''']
+  paths = ['''(^|/)(evidence/(dast|m2-security)/run\.json|reports/m3/.*\.json|reports/m2/(clean-stand\.json|dast/run\.json|security/run\.json))$''']
 
   [[rules.allowlists]]
   description = "Public CPython signing-key fingerprint in archived Trivy image metadata (F-10)"

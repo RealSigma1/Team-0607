@@ -219,6 +219,21 @@ class BookingServiceTests(BookingFixture, TestCase):
 
 
 class BookingHttpTests(BookingFixture, TestCase):
+    def test_search_normalizes_explicit_offset_to_the_utc_confirmation_form(self):
+        from datetime import timezone as datetime_timezone
+        from urllib.parse import parse_qs, urlsplit
+
+        self.client.force_login(self.owner)
+        offset = datetime_timezone(timedelta(hours=5))
+        response = self.client.get(reverse("booking-search"), {
+            "start": self.start.astimezone(offset).isoformat(),
+            "end": self.end.astimezone(offset).isoformat(),
+        })
+        self.assertEqual(response.status_code, 200)
+        query = parse_qs(urlsplit(response.context["choices"][0][1]).query)
+        self.assertEqual(query["start"], [self.start.strftime("%Y-%m-%dT%H:%M")])
+        self.assertEqual(query["end"], [self.end.strftime("%Y-%m-%dT%H:%M")])
+
     def test_search_filters_name_and_treats_sql_like_text_literally(self):
         self.car.name = "Atlas"
         self.car.save(update_fields=["name"])

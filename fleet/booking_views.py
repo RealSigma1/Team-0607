@@ -1,4 +1,5 @@
 import logging
+from datetime import timezone
 from functools import wraps
 from urllib.parse import urlencode
 
@@ -41,7 +42,8 @@ def search(request):
         if form.is_valid():
             try:
                 cars = list(available_cars(**form.cleaned_data))
-                query = urlencode({key: form.cleaned_data[key].strftime("%Y-%m-%dT%H:%M") for key in ["start", "end"]})
+                query = urlencode({key: form.cleaned_data[key].astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+                                   for key in ["start", "end"]})
                 context["choices"] = [(car, reverse("booking-create", args=[car.pk]) + "?" + query) for car in cars]
             except BookingError as error:
                 form.add_error(None, str(error))
