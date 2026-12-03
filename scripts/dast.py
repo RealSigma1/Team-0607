@@ -10,6 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from evidence import ROOT, command, save, source, timestamp
@@ -33,7 +34,7 @@ class Browser:
             urllib.request.ProxyHandler({}),
             urllib.request.HTTPCookieProcessor(self.cookies), NoRedirect())
 
-    def request(self, path, expected, data=None, marker=None, csrf=True):
+    def request(self, path, expected, data=None, marker=None, csrf=True, forbidden_marker=None):
         if not any(re.fullmatch(pattern, path) for pattern in SCOPE["paths"]):
             raise ValueError(f"Path outside the explicit scope: {path}")
         headers = {}
@@ -51,10 +52,12 @@ class Browser:
             response = error
         text = response.read().decode("utf-8", errors="replace")
         self.secrets_seen.update(c.value for c in self.cookies)
-        matched = response.code == expected and (marker is None or marker in text)
+        matched = (response.code == expected and (marker is None or marker in text)
+                   and (forbidden_marker is None or forbidden_marker not in text))
         self.records.append({"role": self.role, "method": "POST" if data is not None else "GET",
                              "path": path, "status": response.code, "expected": expected,
-                             "content_checked": marker is not None, "passed": matched})
+                             "content_checked": marker is not None or forbidden_marker is not None,
+                             "passed": matched})
         if not matched:
             raise AssertionError(f"{self.role} {req.method} {path}: {response.code}, expected {expected}; marker={marker!r}")
         return response.headers
@@ -63,6 +66,63 @@ class Browser:
         self.request("/login/", 200)
         self.request("/login/", 302, {"username": username, "password": password})
         self.request("/account/", 200, marker=username)
+
+
+def exercise_bookings(anon, owner, other, operator, fixture):
+    # The car belongs to this run's fixture; the completed M3 rental released it.
+    car_id = fixture["car_id"]
+    start = datetime.now(timezone.utc).replace(second=0, microsecond=0) + timedelta(hours=2)
+    interval = {"start": start.strftime("%Y-%m-%dT%H:%M"),
+                "end": (start + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M")}
+    search = "/bookings/search/?" + urllib.parse.urlencode(interval)
+    create = f"/bookings/new/{car_id}/"
+    anon.request("/bookings/search/", 302)
+    anon.request(create, 302)
+    owner.request("/bookings/search/", 200, marker="Найти свободный автомобиль")
+    owner.request(search, 200, marker=create)
+    owner.request(create + "?" + urllib.parse.urlencode(interval), 200,
+                  marker="Подтвердить бронирование")
+    operator.request(create, 403, interval)
+    owner.request(create, 403, interval, csrf=False)
+    owner.request(search, 200, marker=create)
+    invalid = {"start": interval["end"], "end": interval["start"]}
+    owner.request("/bookings/search/?" + urllib.parse.urlencode(invalid), 400)
+    owner.request(create, 400, invalid)
+    location = owner.request(create, 302, interval)["Location"]
+    booking_id = int(re.fullmatch(r"/bookings/(\d+)/", location).group(1))
+    cancel = location + "cancel/"
+    owner.request(location, 200, marker="Активно")
+    other.request(location, 404)
+    other.request(cancel, 404)
+    other.request(cancel, 404, {})
+    operator.request(location, 403)
+    owner.request(location, 200, marker="Активно")
+    owner.request(create, 409, interval)
+    owner.request(search, 200, forbidden_marker=create)
+    owner.request(cancel, 200, marker="Отмена бронирования")
+    owner.request(location, 200, marker="Активно")
+    owner.request(cancel, 403, {}, csrf=False)
+    owner.request(location, 200, marker="Активно")
+    owner.request(cancel, 302, {})
+    owner.request(location, 200, marker="Отменено")
+    owner.request(cancel, 409, {})
+    owner.request(search, 200, marker=create)
+    # A new owner can reserve exactly the interval released by cancellation.
+    replacement = other.request(create, 302, interval)["Location"]
+    replacement_id = int(re.fullmatch(r"/bookings/(\d+)/", replacement).group(1))
+    other.request(replacement, 200, marker="Активно")
+    owner.request(replacement, 404)
+    operator.request("/dispatcher/bookings/", 200, marker=f"№{replacement_id}")
+    staff_cancel = f"/dispatcher/bookings/{replacement_id}/cancel/"
+    owner.request(staff_cancel, 403, {"reason": "Подмена роли"})
+    operator.request(staff_cancel, 200, marker="Служебная отмена")
+    operator.request(staff_cancel, 400, {"reason": ""})
+    other.request(replacement, 200, marker="Активно")
+    operator.request(staff_cancel, 403, {"reason": "Проверка автомобиля"}, csrf=False)
+    other.request(replacement, 200, marker="Активно")
+    operator.request(staff_cancel, 302, {"reason": "Учебная проверка автомобиля"})
+    other.request(replacement, 200, marker="Отменено")
+    operator.request(staff_cancel, 409, {"reason": "Повтор"})
 
 
 def exercise(base, fixture, password, proxy=None):
@@ -109,6 +169,7 @@ def exercise(base, fixture, password, proxy=None):
     operator.request(confirm, 409, {"odometer": 1050, "car_status": "available", "reason": "Повтор"})
     operator.request(detail, 200, marker="Завершена")
     owner.request(detail, 200, marker="Завершена")
+    exercise_bookings(anon, owner, other, operator, fixture)
     owner.request("/logout/", 302, {})
     owner.request("/account/", 302)
     return records, secrets_seen

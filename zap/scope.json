@@ -1,7 +1,7 @@
 {
   "target": "http://app:8000",
-  "purpose": "M3 local training stand only",
+  "purpose": "M2/M3 local training stand only",
   "roles": ["anonymous", "client_a", "client_b", "dispatcher"],
-  "paths": ["/", "/health/", "/login/", "/logout/", "/account/", "/dispatcher/", "/bookings/", "/bookings/[0-9]+/start/", "/rentals/[0-9]+/", "/rentals/[0-9]+/return/", "/rentals/[0-9]+/confirm/"],
-  "limits": ["Passive scan only", "No spider or fuzzing", "Only explicit listed routes", "M2 booking creation/search/cancellation unavailable", "Training data only", "No TLS assessment on localhost"]
+  "paths": ["/", "/health/", "/login/", "/logout/", "/account/", "/dispatcher/", "/bookings/", "/bookings/search/(\\?start=[0-9TA%:-]+&end=[0-9TA%:-]+)?", "/bookings/new/[0-9]+/(\\?start=[0-9TA%:-]+&end=[0-9TA%:-]+)?", "/bookings/[0-9]+/", "/bookings/[0-9]+/cancel/", "/dispatcher/bookings/", "/dispatcher/bookings/[0-9]+/cancel/", "/bookings/[0-9]+/start/", "/rentals/[0-9]+/", "/rentals/[0-9]+/return/", "/rentals/[0-9]+/confirm/"],
+  "limits": ["Passive scan only", "No spider or fuzzing", "Only explicit listed routes", "Booking and rental operations use this run's new fixture records only", "Training data only", "No TLS assessment on localhost"]
 }

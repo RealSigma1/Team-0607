@@ -30,7 +30,7 @@ class LoginAttempt(models.Model):
 
 
 class Booking(models.Model):
-    """Minimal M2/M3 contract; creation/search/cancellation belong to M2."""
+    """A half-open reservation interval, shared by booking and rental operations."""
 
     class Status(models.TextChoices):
         ACTIVE = "active", "Активно"

@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Активные бронирования</title></head>
+<body><h1>Активные бронирования</h1><a href="{% url 'dispatcher' %}">Раздел диспетчера</a>
+<ul>{% for booking in bookings %}<li>№{{ booking.pk }} — {{ booking.car }}: {{ booking.start }} — {{ booking.end }} (UTC)
+<a href="{% url 'dispatcher-booking-cancel' booking.pk %}">Служебная отмена</a></li>
+{% empty %}<li>Активных бронирований нет.</li>{% endfor %}</ul></body></html>

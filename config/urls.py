@@ -2,7 +2,7 @@ from django.urls import path
 
 from fleet.views import catalog, health
 from fleet.accounts import account, dispatcher, sign_in, sign_out
-from fleet import rental_views
+from fleet import booking_views, rental_views
 
 
 urlpatterns = [
@@ -13,6 +13,12 @@ urlpatterns = [
     path("account/", account, name="account"),
     path("dispatcher/", dispatcher, name="dispatcher"),
     path("bookings/", rental_views.my_bookings, name="my-bookings"),
+    path("bookings/search/", booking_views.search, name="booking-search"),
+    path("bookings/new/<int:pk>/", booking_views.create, name="booking-create"),
+    path("bookings/<int:pk>/", booking_views.detail, name="booking-detail"),
+    path("bookings/<int:pk>/cancel/", booking_views.cancel, name="booking-cancel"),
+    path("dispatcher/bookings/", booking_views.dispatcher_bookings, name="dispatcher-bookings"),
+    path("dispatcher/bookings/<int:pk>/cancel/", booking_views.dispatcher_cancel, name="dispatcher-booking-cancel"),
     path("bookings/<int:pk>/start/", rental_views.rental_start, name="rental-start"),
     path("rentals/<int:pk>/", rental_views.rental_detail, name="rental-detail"),
     path("rentals/<int:pk>/return/", rental_views.rental_return, name="rental-return"),
