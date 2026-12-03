@@ -3,6 +3,10 @@
 <head><meta charset="utf-8"><title>DrivePoint: раздел диспетчера</title></head>
 <body>
   <h1>Раздел диспетчера</h1>
+  <h2>Ожидают осмотра</h2>
+  <ul>{% for rental in rentals %}
+    <li>{{ rental.booking.car }} — <a href="{% url 'rental-confirm' rental.pk %}">Подтвердить возврат №{{ rental.pk }}</a></li>
+  {% empty %}<li>Нет автомобилей, ожидающих осмотра.</li>{% endfor %}</ul>
   <a href="{% url 'account' %}">Личный кабинет</a>
 </body>
 </html>

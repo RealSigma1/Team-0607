@@ -6,9 +6,10 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
       DB_HOST: db
       DB_PORT: "5432"
+      DJANGO_ALLOWED_HOSTS: "127.0.0.1,localhost,app"
     command: ["sh", "-ec", "python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:8000 --noreload"]
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${DRIVEPOINT_HTTP_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -24,7 +25,7 @@ services:
       POSTGRES_USER: drivepoint
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
     ports:
-      - "127.0.0.1:5433:5432"
+      - "127.0.0.1:${DRIVEPOINT_DB_PORT:-5433}:5432"
     volumes:
       - drivepoint_pgdata:/var/lib/postgresql/data
     healthcheck:

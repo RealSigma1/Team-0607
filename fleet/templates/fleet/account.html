@@ -7,6 +7,8 @@
   <a href="{% url 'catalog' %}">Каталог</a>
   {% if dispatcher %}
     <a href="{% url 'dispatcher' %}">Раздел диспетчера</a>
+  {% else %}
+    <a href="{% url 'my-bookings' %}">Мои бронирования</a>
   {% endif %}
   <form method="post" action="{% url 'logout' %}">
     {% csrf_token %}

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Аренда</title></head>
+<body><h1>Аренда №{{ rental.pk }}</h1><p>{{ rental.booking.car }} — {{ rental.get_status_display }}</p>
+<p>Пробег при выдаче: {{ rental.odometer_start }}; при возврате: {{ rental.odometer_end|default_if_none:'—' }}</p>
+{% if is_dispatcher %}
+  {% if rental.status == 'inspection' %}<a href="{% url 'rental-confirm' rental.pk %}">Подтвердить возврат</a>{% endif %}
+{% else %}
+  {% if rental.status == 'active' %}<a href="{% url 'rental-return' rental.pk %}">Завершить аренду</a>{% endif %}
+{% endif %}
+<a href="{% url 'account' %}">Личный кабинет</a></body></html>

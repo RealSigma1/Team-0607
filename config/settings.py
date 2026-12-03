@@ -32,6 +32,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "config.security_headers.SecurityHeadersMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -64,4 +65,5 @@ SESSION_COOKIE_SAMESITE = "Lax"
 # По умолчанию используется локальный HTTP; для HTTPS включите Secure-cookie.
 SESSION_COOKIE_SECURE = os.environ.get("DJANGO_SECURE_COOKIES") == "1"
 CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
+CSRF_COOKIE_HTTPONLY = True  # Server-rendered forms; no JS reads this cookie.
 DATA_UPLOAD_MAX_MEMORY_SIZE = 65536

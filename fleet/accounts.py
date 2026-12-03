@@ -12,7 +12,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from .access import DISPATCHER_GROUP, role_required
-from .models import LoginAttempt
+from .models import LoginAttempt, Rental
 
 
 logger = logging.getLogger(__name__)
@@ -91,4 +91,5 @@ def account(request):
 @require_GET
 @role_required(DISPATCHER_GROUP)
 def dispatcher(request):
-    return render(request, "fleet/dispatcher.html")
+    rentals = Rental.objects.filter(status=Rental.Status.INSPECTION).select_related("booking__car")
+    return render(request, "fleet/dispatcher.html", {"rentals": rentals})

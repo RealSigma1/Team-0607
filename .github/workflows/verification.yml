@@ -2,6 +2,8 @@ name: DrivePoint verification
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+env:
+  COMPOSE_PROJECT_NAME: drivepoint-ci
 defaults:
   run:
     shell: bash
@@ -33,6 +35,8 @@ jobs:
           docker compose exec -T app python manage.py check 2>&1 | tee evidence/django-check.log
           docker compose exec -T app python manage.py makemigrations --check --dry-run 2>&1 | tee evidence/migrations.log
           docker compose exec -T app python manage.py test -v 2 2>&1 | tee evidence/tests.log
+      - name: Verify the M3 lifecycle through authenticated passive DAST
+        run: python3 scripts/dast.py --project drivepoint-ci --output evidence/dast
       - name: Check Git history and current files for secrets
         if: always() && !cancelled()
         run: |

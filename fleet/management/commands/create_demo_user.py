@@ -21,7 +21,7 @@ class Command(BaseCommand):
         username = user_model.normalize_username(options["username"].strip())
         user = user_model(username=username)
         try:
-            user.full_clean()
+            user.full_clean(exclude=["password"])
             password = getpass("Password: ")
             if password != getpass("Repeat password: "):
                 raise CommandError("Passwords do not match.")
