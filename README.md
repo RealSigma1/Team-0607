@@ -3,6 +3,23 @@
 Учебный веб-сервис проката автомобилей одной парковки.
 Стек: Python, Django, PostgreSQL, серверные HTML-шаблоны.
 
+## Текущая часть M3
+
+На основе M1/HW-1 реализованы аренда по своей брони, возврат с одометром,
+осмотр диспетчером, согласованные состояния и транзакционный аудит.
+Минимальная модель брони подготовлена для интеграции с M2; создание,
+поиск и отмена брони остаются задачей M2.
+
+- [Запуск, проверки и двухминутная демонстрация M3](docs/M3_RUNBOOK.md).
+- [Контракт моделей и блокировок для M2](docs/M3_INTEGRATION.md).
+- [Подтверждение переходов и цепочка DAST M3](docs/M3_CHAINS.md).
+- [Общий реестр](FINDINGS.md), [индекс свидетельств](EVIDENCE_INDEX.md),
+  [Release Decision](RELEASE_DECISION.md).
+
+Сохранены реальные результаты 30 тестов PostgreSQL, чистого запуска,
+44 HTTP-проверок и DAST до/после исправлений. Полный выпуск DrivePoint
+пока не допускается по открытым условиям M2/общего RC в Release Decision.
+
 ## Вход в комплект EK1
 
 - [Паспорт и локальный запуск](PROJECT.md#10-локальный-запуск)
@@ -17,23 +34,22 @@
 
 ## Запуск в Compose
 
-Создайте локальный `.env` по [инструкции](PROJECT.md#локальные-секреты).
+Создайте локальный `.env` по [инструкции M3](docs/M3_RUNBOOK.md).
 
 ```sh
-docker compose up --build --wait
-docker compose exec app python manage.py create_demo_user customer-a client
-docker compose exec app python manage.py create_demo_user customer-b client
-docker compose exec app python manage.py create_demo_user operator dispatcher
+docker compose -p drivepoint-m3 up --build --wait
+docker compose -p drivepoint-m3 exec app python manage.py seed_m3_demo
 ```
 
-Пароли вводятся в терминале. Вход: `http://127.0.0.1:8000/login/`.
-Проверка стенда: `/health/`. Остановка: `docker compose down`.
+Учебный пароль вводится в терминале, логины и ID брони выводит команда.
+Вход: `http://127.0.0.1:8000/login/`. Проверка: `/health/`.
+Остановка: `docker compose -p drivepoint-m3 stop`.
 
 [CI](.github/workflows/verification.yml) собирает стенд, запускает тесты на
 PostgreSQL, проверяет файлы и историю Git на секреты и сканирует образ.
 Отчёты и идентификаторы коммита и образа сохраняются в артефакте запуска.
 
-## Состояние на EK1
+## Историческое состояние на EK1
 
 Комплект содержит исходники основы: Django, PostgreSQL, миграцию автомобиля,
 HTML-каталог и /health/. Основа проверена M2 на Ubuntu с реальной PostgreSQL;

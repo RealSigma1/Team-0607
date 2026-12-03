@@ -10,10 +10,18 @@ git clone --branch M3 https://github.com/RealSigma1/Team-0607.git DrivePoint-M3
 cd DrivePoint-M3
 ```
 
-Создайте `.env` один раз. При доступном Python 3.12+:
+Создайте `.env` один раз средствами PowerShell (Python на хосте для этого не нужен):
 
 ```powershell
-python -c "from pathlib import Path; import secrets; p=Path('.env'); f=p.open('x',encoding='utf-8'); f.write('DJANGO_SECRET_KEY='+secrets.token_urlsafe(48)+'\nDB_PASSWORD='+secrets.token_urlsafe(32)+'\n'); f.close()"
+if (Test-Path -LiteralPath .env) { throw 'Сохраните существующий .env' }
+$m3Rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$m3Bytes = New-Object byte[] 48
+$m3Rng.GetBytes($m3Bytes)
+$m3Secret = [Convert]::ToBase64String($m3Bytes)
+$m3Rng.GetBytes($m3Bytes)
+$m3Password = [Convert]::ToBase64String($m3Bytes)
+$m3Rng.Dispose()
+[IO.File]::WriteAllText((Join-Path $PWD '.env'), "DJANGO_SECRET_KEY=$m3Secret`nDB_PASSWORD=$m3Password`n", [Text.UTF8Encoding]::new($false))
 docker compose -p drivepoint-m3 up --build -d --wait
 docker compose -p drivepoint-m3 exec app python manage.py seed_m3_demo
 ```
@@ -23,10 +31,10 @@ docker compose -p drivepoint-m3 exec app python manage.py seed_m3_demo
 `status=ok`; `/` — каталог. Сохраните исходный `.env`: смена файла не меняет
 пароль уже инициализированного PostgreSQL volume.
 
-Без Python на хосте два случайных значения можно получить в одноразовом
-контейнере `python:3.13-slim` и записать в `.env` локально; значения не публикуются.
 Для инструментов M3 на хосте требуется Python 3.12+ со стандартной библиотекой.
 Не устанавливайте Django на хост только ради запуска контейнерного стенда.
+В подготовленной рабочей копии агент создал `.venv`; для команд `python scripts/...`
+можно использовать `.venv\Scripts\python.exe scripts/...`.
 
 Если порты заняты, перед запуском задайте `DRIVEPOINT_HTTP_PORT` и
 `DRIVEPOINT_DB_PORT` в окружении. DAST обращается к `app:8000` внутри сети Compose.
