@@ -47,8 +47,8 @@ jobs:
           }
           scan version > evidence/gitleaks-version.txt
           status=0
-          scan git --log-opts="--all" --redact=100 --report-format=json --report-path=/reports/secrets-history.json /repo || status=$?
-          scan dir --redact=100 --report-format=json --report-path=/reports/secrets-files.json /repo || status=$?
+          scan git --config=/repo/.gitleaks.toml --log-opts="--all" --redact=100 --report-format=json --report-path=/reports/secrets-history.json /repo || status=$?
+          scan dir --config=/repo/.gitleaks.toml --redact=100 --report-format=json --report-path=/reports/secrets-files.json /repo || status=$?
           exit "$status"
       - name: Scan the built application image
         if: always() && !cancelled()
