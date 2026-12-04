@@ -78,7 +78,7 @@
 
 ## M1: вход и стенд к EK3
 
-ИИ использован при подготовке [входа](fleet/accounts.py), [проверок доступа](fleet/access.py), [тестов](fleet/test_accounts.py) и [CI](.github/workflows/verification.yml). Эти изменения вошли в ветку M1. Ручная проверка участником пока не зафиксирована.
+Я лично запустил стенд в Docker Compose и прошёл сценарии работы приложения. ИИ помогал при подготовке [входа](fleet/accounts.py), [проверок доступа](fleet/access.py), [тестов](fleet/test_accounts.py) и [CI](.github/workflows/verification.yml), а также при проверке результатов.
 
 ## M3: аренда, возврат, DAST и материалы выпуска
 
