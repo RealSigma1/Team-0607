@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Django",
+    "version": "5.2.18"
+  },
+  {
+    "name": "asgiref",
+    "version": "3.12.1"
+  },
+  {
+    "name": "psycopg",
+    "version": "3.3.6"
+  },
+  {
+    "name": "psycopg-binary",
+    "version": "3.3.6"
+  },
+  {
+    "name": "sqlparse",
+    "version": "0.6.0"
+  }
+]

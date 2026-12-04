@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Вход в DrivePoint</title></head>
+<body>
+  <h1>Вход в DrivePoint</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Войти</button>
+  </form>
+  <a href="{% url 'catalog' %}">Каталог</a>
+</body>
+</html>

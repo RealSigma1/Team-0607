@@ -1,0 +1,26 @@
+{
+  "run": "https://github.com/RealSigma1/Team-0607/actions/runs/47178138475",
+  "commit": "77f3cecb2d2ee52421df3ebe3f23b01898ae2cd0",
+  "findings": [
+    {
+      "RuleID": "generic-api-key",
+      "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+      "StartLine": 20,
+      "EndLine": 20,
+      "StartColumn": 15,
+      "EndColumn": 92,
+      "Match": "access.py\": \"REDACTED\"",
+      "Secret": "REDACTED",
+      "File": "/repo/evidence/dast/run.json",
+      "SymlinkFile": "",
+      "Commit": "",
+      "Entropy": 3.7412288,
+      "Author": "",
+      "Email": "",
+      "Date": "",
+      "Message": "",
+      "Tags": [],
+      "Fingerprint": "/repo/evidence/dast/run.json:generic-api-key:20"
+    }
+  ]
+}

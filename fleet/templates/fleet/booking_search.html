@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Поиск автомобиля</title></head>
+<body><h1>Найти свободный автомобиль</h1><a href="{% url 'my-bookings' %}">Мои бронирования</a>
+<p>Время указано в UTC. Интервал — от начала включительно до окончания, не более 24 часов.</p>
+<form method="get">{{ form.as_p }}<button type="submit">Найти</button></form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if choices != None %}<h2>Доступные автомобили</h2><p>Доступность будет проверена ещё раз при сохранении.</p>
+<ul>{% for car, url in choices %}<li>{{ car.name }} ({{ car.inventory_code }}) — <a href="{{ url }}">Забронировать</a></li>
+{% empty %}<li>На этот интервал свободных автомобилей нет.</li>{% endfor %}</ul>{% endif %}
+</body></html>

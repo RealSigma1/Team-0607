@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Состояние автомобиля</title></head>
+<body>
+  <h1>Состояние автомобиля</h1>
+  <p>{{ car.inventory_code }} {{ car.name }}: {{ car.get_status_display }}</p>
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+  </form>
+  <a href="{% url 'dispatcher' %}">Раздел диспетчера</a>
+</body>
+</html>

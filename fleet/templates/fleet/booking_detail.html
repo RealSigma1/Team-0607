@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Бронирование</title></head>
+<body><h1>Бронирование №{{ booking.pk }}</h1><p>{{ booking.car }}: {{ booking.start }} — {{ booking.end }} (UTC)</p>
+<p>{{ booking.get_status_display }}</p>
+{% if cancellation %}<p>Причина служебной отмены: {{ cancellation.reason }}</p>{% endif %}
+{% if booking.status == 'active' %}<a href="{% url 'booking-cancel' booking.pk %}">Отменить</a>
+<a href="{% url 'rental-start' booking.pk %}">Начать аренду</a>{% endif %}
+{% if booking.rental %}<a href="{% url 'rental-detail' booking.rental.pk %}">Аренда</a>{% endif %}
+<a href="{% url 'my-bookings' %}">Мои бронирования</a></body></html>

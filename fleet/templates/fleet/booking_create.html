@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Новое бронирование</title></head>
+<body><h1>Забронировать {{ car.name }}</h1><p>Время указано в UTC.</p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Подтвердить бронирование</button></form>
+<a href="{% url 'booking-search' %}">Повторить поиск</a></body></html>
