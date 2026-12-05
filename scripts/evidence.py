@@ -18,7 +18,7 @@ def command(args, *, cwd=ROOT, timeout=300, env=None, input=None):
 
 
 def source(root=ROOT):
-    paths = [root / name for name in ["Dockerfile", "compose.yaml", "requirements.txt", "requirements.in", ".dockerignore", ".gitleaks.toml"]]
+    paths = [root / name for name in ["Dockerfile", "compose.yaml", "requirements.txt", "requirements.in", "requirements-security.txt", ".dockerignore", ".gitleaks.toml"]]
     for folder in ["fleet", "config", "scripts", "zap", ".github"]:
         paths.extend(p for p in (root / folder).rglob("*") if p.is_file()
                      and p.suffix in [".py", ".html", ".json", ".yml", ".yaml"])
