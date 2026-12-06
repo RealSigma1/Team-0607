@@ -97,6 +97,28 @@
       "exit_code": 2,
       "stdout": "",
       "stderr": "Can't locate Archive/Tar.pm in @INC (you may need to install the Archive::Tar module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl).\nBEGIN failed--compilation aborted.\n"
+    },
+    {
+      "label": "systemd package and daemon absence",
+      "command": [
+        "sh",
+        "-c",
+        "dpkg-query -W systemd systemd-homed 2>&1; test ! -e /usr/lib/systemd/systemd-homed && test ! -e /lib/systemd/systemd-homed"
+      ],
+      "exit_code": 0,
+      "stdout": "dpkg-query: no packages found matching systemd\ndpkg-query: no packages found matching systemd-homed\n",
+      "stderr": ""
+    },
+    {
+      "label": "running processes and effective capabilities",
+      "command": [
+        "python",
+        "-c",
+        "from pathlib import Path; print('process_names:', sorted({p.read_text().strip() for p in Path('/proc').glob('[0-9]*/comm') if p.exists()})); print(''.join(l for l in Path('/proc/self/status').read_text().splitlines(True) if l.startswith(('CapEff:', 'NoNewPrivs:'))))"
+      ],
+      "exit_code": 0,
+      "stdout": "process_names: ['python']\nCapEff:\t0000000000000000\nNoNewPrivs:\t0\n\n",
+      "stderr": ""
     }
   ],
   "database_ssl": "off"

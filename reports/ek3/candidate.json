@@ -67,7 +67,7 @@
     },
     {
       "path": "runtime-facts.json",
-      "sha256": "324e17ece7565c2b6b044c8a1e955f6e5189f96044033da928c0921ede258608"
+      "sha256": "29ce64a62a816b6d972221fec693495394856f7ee04a3b502ddf34f3da534ad1"
     },
     {
       "path": "secrets/canary-control.json",
