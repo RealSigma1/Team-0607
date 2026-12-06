@@ -1,0 +1,1 @@
+{"dependencies": [{"name": "asgiref", "version": "3.12.1", "vulns": []}, {"name": "django", "version": "5.2.18", "vulns": []}, {"name": "psycopg", "version": "3.3.6", "vulns": []}, {"name": "psycopg-binary", "version": "3.3.6", "vulns": []}, {"name": "sqlparse", "version": "0.6.0", "vulns": []}], "fixes": []}

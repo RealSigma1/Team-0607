@@ -1,0 +1,17 @@
+{
+  "before_image_config": "sha256:e3805e265d53c19d13abf1e3c82ec60134085fab710cc74115f3f33b82bd94f5",
+  "after_image_config": "sha256:c9a7f44713d8c337789f126d3ddb6cbd4879fadc8d9b83a6279630a176d51a0f",
+  "before_high_signals": 53,
+  "after_high_signals": 47,
+  "fixed_cves": [
+    "CVE-2026-107494",
+    "CVE-2026-124709"
+  ],
+  "versions": "OpenSSL 3.5.9-1~deb13u1 to 3.5.10-1~deb13u1",
+  "cause": "HTTP repository access could fail while apt-get update returned success; Dockerfile now uses HTTPS and Error-Mode=any",
+  "primary_sources": [
+    "https://security-tracker.debian.org/tracker/CVE-2026-107494",
+    "https://security-tracker.debian.org/tracker/CVE-2026-124709"
+  ],
+  "retest": "Full PostgreSQL/HTTP/DAST after rebuild; primary raw before and after reports retained"
+}

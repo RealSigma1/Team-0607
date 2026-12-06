@@ -1,0 +1,11 @@
+{
+  "docker_image_id": "sha256:098d90360a46a462c4fa8f3e94609cecb721d888ce91d5fcf1c6fdbb7c99a949",
+  "archive_config_digest": "sha256:c9a7f44713d8c337789f126d3ddb6cbd4879fadc8d9b83a6279630a176d51a0f",
+  "trivy_image_id": "sha256:c9a7f44713d8c337789f126d3ddb6cbd4879fadc8d9b83a6279630a176d51a0f",
+  "rootfs_layers_match": true,
+  "platform": {
+    "os": "linux",
+    "architecture": "amd64"
+  },
+  "binding": "Docker save of the inspected container image; scanner config digest and rootfs layers match exported manifest"
+}

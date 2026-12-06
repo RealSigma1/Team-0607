@@ -60,9 +60,9 @@ docker compose -p drivepoint exec app python manage.py seed_m3_demo
 docker compose -p drivepoint exec -T app python manage.py check
 docker compose -p drivepoint exec -T app python manage.py makemigrations --check --dry-run
 docker compose -p drivepoint exec -T app python manage.py test fleet -v 2
-python scripts/verify_m3.py --output reports/m3/verification.json
+python scripts/verify_m3.py --project drivepoint --output reports/m3/verification.json
 python scripts/verify_m3.py --clean --output reports/m3/clean-stand.json
-python scripts/dast.py --output reports/m3/dast-after
+python scripts/dast.py --project drivepoint --output reports/m3/dast-after
 ```
 
 `--clean` проверяет **зафиксированный HEAD** из Git-архива, создаёт отдельные

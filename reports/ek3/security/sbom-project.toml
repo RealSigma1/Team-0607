@@ -1,0 +1,4 @@
+[project]
+name = "DrivePoint"
+version = "0.0.0+git.296214b73e53762f273c7d385d8e71e95a18af37"
+dependencies = ["asgiref==3.12.1", "django==5.2.18", "psycopg==3.3.6", "psycopg-binary==3.3.6", "sqlparse==0.6.0"]

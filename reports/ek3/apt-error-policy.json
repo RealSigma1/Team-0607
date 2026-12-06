@@ -1,0 +1,26 @@
+{
+  "image": "sha256:098d90360a46a462c4fa8f3e94609cecb721d888ce91d5fcf1c6fdbb7c99a949",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--user",
+    "root",
+    "sha256:098d90360a46a462c4fa8f3e94609cecb721d888ce91d5fcf1c6fdbb7c99a949",
+    "apt-get",
+    "update",
+    "-o",
+    "APT::Update::Error-Mode=any",
+    "-o",
+    "Acquire::https::Proxy=http://127.0.0.1:9",
+    "-o",
+    "Acquire::Retries=0",
+    "-o",
+    "Acquire::https::Timeout=2"
+  ],
+  "expected": "nonzero exit when package indexes cannot be refreshed",
+  "exit_code": 100,
+  "passed": true,
+  "stdout": "Err:1 https://deb.debian.org/debian trixie InRelease\n  Could not connect to 127.0.0.1:9 (127.0.0.1). - connect (111: Connection refused)\nErr:2 https://deb.debian.org/debian trixie-updates InRelease\n  Unable to connect to 127.0.0.1:9:\nErr:3 https://deb.debian.org/debian-security trixie-security InRelease\n  Unable to connect to 127.0.0.1:9:\nReading package lists...\n",
+  "stderr": "E: Failed to fetch https://deb.debian.org/debian/dists/trixie/InRelease  Could not connect to 127.0.0.1:9 (127.0.0.1). - connect (111: Connection refused)\nE: Failed to fetch https://deb.debian.org/debian/dists/trixie-updates/InRelease  Unable to connect to 127.0.0.1:9:\nE: Failed to fetch https://deb.debian.org/debian-security/dists/trixie-security/InRelease  Unable to connect to 127.0.0.1:9:\nE: Some index files failed to download. They have been ignored, or old ones used instead.\n"
+}

@@ -1,0 +1,179 @@
+{
+  "image_identity": "image-identity.json",
+  "raw_report": "image-scan.json",
+  "counts": {
+    "LOW": 72,
+    "HIGH": 47,
+    "MEDIUM": 64,
+    "UNKNOWN": 11
+  },
+  "high_unique_cves": 11,
+  "high_groups": [
+    {
+      "group": "util-linux",
+      "cves": [
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410"
+      ],
+      "package_signals": 36,
+      "packages": [
+        "bsdutils",
+        "libblkid1",
+        "liblastlog2-2",
+        "libmount1",
+        "libsmartcols1",
+        "libuuid1",
+        "login",
+        "mount",
+        "util-linux"
+      ],
+      "status": "not reached through current HTTP operations; reconsider before adding file/mount/admin shell capabilities",
+      "basis": "A privileged mount/nsenter operation, authorized fstab entries or mount hooks is required. The application does not invoke these utilities; fstab is unconfigured, container is non-root and unprivileged with no app host mounts.",
+      "evidence": [
+        "runtime-facts.json",
+        "source-surface.json"
+      ],
+      "primary_sources": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-76642",
+        "https://security-tracker.debian.org/tracker/CVE-2026-78408",
+        "https://security-tracker.debian.org/tracker/CVE-2026-78409",
+        "https://security-tracker.debian.org/tracker/CVE-2026-78410"
+      ],
+      "owner": "M1",
+      "review_deadline": "before EK3 submission and every subsequent image rebuild; before any scope extension",
+      "reopen_when": "affected feature becomes reachable, a stable update is available, or build/stand configuration changes"
+    },
+    {
+      "group": "acl",
+      "cves": [
+        "CVE-2026-54369"
+      ],
+      "package_signals": 1,
+      "packages": [
+        "libacl1"
+      ],
+      "status": "not reached through current HTTP operations; library remains vulnerable",
+      "basis": "A privileged pathname-based ACL operation on attacker-controlled paths is required. No ACL APIs or user-controlled filesystem paths are used by application handlers; process runs without root identity.",
+      "evidence": [
+        "runtime-facts.json",
+        "source-surface.json"
+      ],
+      "primary_sources": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-54369"
+      ],
+      "owner": "M1",
+      "review_deadline": "before EK3 submission and every subsequent image rebuild; before any scope extension",
+      "reopen_when": "affected feature becomes reachable, a stable update is available, or build/stand configuration changes"
+    },
+    {
+      "group": "ncurses",
+      "cves": [
+        "CVE-2025-69720"
+      ],
+      "package_signals": 4,
+      "packages": [
+        "libncursesw6",
+        "libtinfo6",
+        "ncurses-base",
+        "ncurses-bin"
+      ],
+      "status": "installed component with unused reported path; no claim that the package is fixed",
+      "basis": "The reported path is the infocmp CLI parser. The tool is installed but is not invoked by application handlers; terminal data is not accepted through the application.",
+      "evidence": [
+        "runtime-facts.json",
+        "source-surface.json"
+      ],
+      "primary_sources": [
+        "https://security-tracker.debian.org/tracker/CVE-2025-69720"
+      ],
+      "owner": "M1",
+      "review_deadline": "before EK3 submission and every subsequent image rebuild; before any scope extension",
+      "reopen_when": "affected feature becomes reachable, a stable update is available, or build/stand configuration changes"
+    },
+    {
+      "group": "sqlite3",
+      "cves": [
+        "CVE-2026-119373",
+        "CVE-2026-119374",
+        "CVE-2026-119379"
+      ],
+      "package_signals": 3,
+      "packages": [
+        "libsqlite3-0"
+      ],
+      "status": "not applicable to the configured data path; reassess if SQLite/import functionality is introduced",
+      "basis": "These paths require crafted FTS5 data/database files or session changesets. Runtime backend is PostgreSQL; handlers do not load SQLite databases, FTS5 or changesets. SQLite test settings are excluded from the release stand.",
+      "evidence": [
+        "runtime-facts.json",
+        "source-surface.json"
+      ],
+      "primary_sources": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-119373",
+        "https://security-tracker.debian.org/tracker/CVE-2026-119374",
+        "https://security-tracker.debian.org/tracker/CVE-2026-119379"
+      ],
+      "owner": "M1",
+      "review_deadline": "before EK3 submission and every subsequent image rebuild; before any scope extension",
+      "reopen_when": "affected feature becomes reachable, a stable update is available, or build/stand configuration changes"
+    },
+    {
+      "group": "systemd",
+      "cves": [
+        "CVE-2026-16742"
+      ],
+      "package_signals": 2,
+      "packages": [
+        "libsystemd0",
+        "libudev1"
+      ],
+      "status": "feature precondition absent from this image/stand",
+      "basis": "The reported feature is systemd-homed with a homed-managed local account. systemd-homed is not installed/running; PID 1 is the Django server. Shared library presence does not start that service.",
+      "evidence": [
+        "runtime-facts.json",
+        "source-surface.json"
+      ],
+      "primary_sources": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-16742"
+      ],
+      "owner": "M1",
+      "review_deadline": "before EK3 submission and every subsequent image rebuild; before any scope extension",
+      "reopen_when": "affected feature becomes reachable, a stable update is available, or build/stand configuration changes"
+    },
+    {
+      "group": "perl",
+      "cves": [
+        "CVE-2026-9538"
+      ],
+      "package_signals": 1,
+      "packages": [
+        "perl-base"
+      ],
+      "status": "module precondition absent; source-package signal retained in raw results",
+      "basis": "The affected Perl Archive::Tar module is not installed (explicit module-load check fails); web handlers do not invoke Perl or parse user archives.",
+      "evidence": [
+        "runtime-facts.json",
+        "source-surface.json"
+      ],
+      "primary_sources": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-9538"
+      ],
+      "owner": "M1",
+      "review_deadline": "before EK3 submission and every subsequent image rebuild; before any scope extension",
+      "reopen_when": "affected feature becomes reachable, a stable update is available, or build/stand configuration changes"
+    }
+  ],
+  "other_results": {
+    "status": "retained as residual component risk for local teaching stand; not marked false positives or fixed",
+    "counts": {
+      "LOW": 72,
+      "MEDIUM": 64,
+      "UNKNOWN": 11
+    },
+    "scope": "host and operators trusted; loopback ports; no production/real data/external deployment",
+    "owner": "M1; Python packages M2",
+    "review_deadline": "before EK3 submission and each rebuild or scope change"
+  },
+  "limitations": "Source inspection and runtime configuration establish current prerequisites, not absence of all exploit paths. Conditional local acceptance only; security updates must be applied when available."
+}

@@ -1,0 +1,125 @@
+{
+  "submission_ref": "refs/tags/ek3",
+  "tested_source_commit": "296214b73e53762f273c7d385d8e71e95a18af37",
+  "verification_inputs_sha256": "fcbcf05df3f7ec78a0c3781ca68e2844c36a8b5c6e88eec6fffc32965c75a4d0",
+  "docker_image_id": "sha256:098d90360a46a462c4fa8f3e94609cecb721d888ce91d5fcf1c6fdbb7c99a949",
+  "trivy_config_digest": "sha256:c9a7f44713d8c337789f126d3ddb6cbd4879fadc8d9b83a6279630a176d51a0f",
+  "platform": {
+    "os": "linux",
+    "architecture": "amd64"
+  },
+  "scope": "local teaching stand only; loopback ports; PostgreSQL; synthetic training accounts/data",
+  "source_binding": "Submission tag contains the same verification/build inputs as tested_source_commit. Later changes are Markdown and saved reports only. Final CI also checks its exact checked-commit.txt.",
+  "stand_origin": {
+    "source": "separate clean Git worktree",
+    "initial_volume": "new drivepoint-ek3-review volume; original team-0607-db not used",
+    "verification_runner_clean_option": false,
+    "note": "Stand created from the clean worktree before running the existing verification script; not a claim that its --clean switch was used."
+  },
+  "results": {
+    "postgresql_tests": 65,
+    "postgresql_skips": 0,
+    "http_assertions": 87,
+    "dast_assertions": 87,
+    "sast_findings": 0,
+    "sca_known_vulnerabilities": 0
+  },
+  "primary_reports": [
+    {
+      "path": "apt-error-policy.json",
+      "sha256": "022bc72f692075f4850e94097abc8a5c1def6fa08ee99a5a41f01d0847a58e54"
+    },
+    {
+      "path": "dast/run.json",
+      "sha256": "d566dda8cf56fe19103d6821b0e64564e90c271b5004bbc1af23185bd37fefb0"
+    },
+    {
+      "path": "dast/zap-alerts.json",
+      "sha256": "46e3b721e5603ae1ee0371243e64751922ce24ef95645e33b8db483e87ec8ba1"
+    },
+    {
+      "path": "image-id.txt",
+      "sha256": "173a39d155c90cd520c1bee93152e7b87a5b663e08391091eca83530e8e71637"
+    },
+    {
+      "path": "image-identity.json",
+      "sha256": "cf83056e548d051dce4db6003aa197479ff4c53a34d4230f7a34657922a34fb7"
+    },
+    {
+      "path": "image-scan-before.json",
+      "sha256": "3dd5c839fcc9b78be829398f30f12e8c63f7de295d4b3706ba78f1ca5582534f"
+    },
+    {
+      "path": "image-scan-command.json",
+      "sha256": "8c078750b7df9ef8e854ed624d0731fdc7006b8e9c7f7779d812548009b340d7"
+    },
+    {
+      "path": "image-scan.json",
+      "sha256": "50c6d688660579a85c0b8cb75b93ba7291268db8106d24c5a73d25c1515ab06b"
+    },
+    {
+      "path": "image-triage.json",
+      "sha256": "6acfd020e688aa0f934f5017a7b5635e63b9e381c9b1f62d728a973e3b8d00c7"
+    },
+    {
+      "path": "openssl-retest.json",
+      "sha256": "ffe48ebe46a917312ed6bead2ce7bcc04acc9cf31bf96fb222cbfbf86cb11514"
+    },
+    {
+      "path": "runtime-facts.json",
+      "sha256": "324e17ece7565c2b6b044c8a1e955f6e5189f96044033da928c0921ede258608"
+    },
+    {
+      "path": "secrets/canary-control.json",
+      "sha256": "133e24631cfb769ebe4c4d904481f3b12945c2f291057584c5c8af7a97ff6184"
+    },
+    {
+      "path": "secrets/files.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "secrets/history.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "secrets/run.json",
+      "sha256": "b6553d1aca174e1e72562bfdf6b2f95a54014d99c24bdc0a37873784f38afde4"
+    },
+    {
+      "path": "security/application.cdx.json",
+      "sha256": "20d71135984e0bb07770ce79ec0c6c272a1b154451464cd1988753569141a963"
+    },
+    {
+      "path": "security/installed.json",
+      "sha256": "7474599ebc4a3465b9a64d05641ce76bda7dda0edacc5fdad9d35dee78bc86ca"
+    },
+    {
+      "path": "security/inventory-check.json",
+      "sha256": "92d9f2038f226136ed41107d57e3ad7c3406a12ebe5619345ba8a3085baf9d1b"
+    },
+    {
+      "path": "security/run.json",
+      "sha256": "90551afb7934e5a5e91ca3ca45ba0249405a2ea0c6bbecda6a081f0f7aacd995"
+    },
+    {
+      "path": "security/sast.json",
+      "sha256": "e08f060c309d4768209945346e6decdcbf0dbca7ccb394c574a8718abbc838a2"
+    },
+    {
+      "path": "security/sbom-project.toml",
+      "sha256": "2e981f0a4d83ba10c84b1613256d6bad7121741117715fe7a32b45cd92946874"
+    },
+    {
+      "path": "security/sca.json",
+      "sha256": "e815e3885d6f8fcceb06906ca30f8afca37b46905d69624081f3f906534997ed"
+    },
+    {
+      "path": "source-surface.json",
+      "sha256": "6289857f48b00f3e6c804362fd6c46ccbeb514dbb9e134e4ed2043f0da412fb7"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "9883cabe0beb6bf7dfc41fef6c76579ea703ef354a251d505429d62a94913a0e"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "commit": "296214b73e53762f273c7d385d8e71e95a18af37",
+  "scope": "Direct external-process, ctypes and SQLite calls in production fleet/config; tests and migrations excluded. Does not prove arbitrary native library behavior.",
+  "files": [
+    {
+      "path": "fleet/access.py",
+      "sha256": "8fc16c3281c4903598720f62828f9961b11aaec914a98092f6d8922851b6fd87"
+    },
+    {
+      "path": "fleet/booking_views.py",
+      "sha256": "4c3406a234793e24f1567e9c518ac572abdda94024cbc5550491aa4d96483149"
+    },
+    {
+      "path": "fleet/booking_forms.py",
+      "sha256": "8da8c2f40762f6b5e9edc2d2824bd2e18476242eb2340c428ee4282c82577281"
+    },
+    {
+      "path": "fleet/models.py",
+      "sha256": "6b73dd9f55ab6f5b9c3260f5d23d2d50a295d2c8d3018049fa7d5ca3fe89e853"
+    },
+    {
+      "path": "fleet/rental_views.py",
+      "sha256": "abfbb9bba3271b7748d4e043f2f35812941bc786bc739ad6e2fae407a9a2d234"
+    },
+    {
+      "path": "fleet/accounts.py",
+      "sha256": "3dfa053ef4d2c818419dadd36a2b7b3e93ca84b8f38d128a3da4ff73b5df8dda"
+    },
+    {
+      "path": "fleet/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fleet/rental_forms.py",
+      "sha256": "0cd3e7b1c70793265bf86dd1187963d5af8149717af9da478d0a2b2124329e97"
+    },
+    {
+      "path": "fleet/views.py",
+      "sha256": "26495aea4baffab8d720a335b87d9ddbb01994a66a556570eda887c9eb7dbb71"
+    },
+    {
+      "path": "fleet/booking_services.py",
+      "sha256": "aef91e66fb862919664e45373f6043f7eab788b166c90fa63c2dbf0ad194d753"
+    },
+    {
+      "path": "fleet/rental_services.py",
+      "sha256": "b5b00d20826aadfb0c8fcd31823c0527445f14a8276d10c926604f00eea5c18c"
+    },
+    {
+      "path": "fleet/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fleet/management/commands/create_demo_user.py",
+      "sha256": "3f8e46770cd2d4988a811a2cbe5ca746813d119fe41da9730a6992a085ed1d0f"
+    },
+    {
+      "path": "fleet/management/commands/seed_m3_demo.py",
+      "sha256": "5055e8c36e77964e92a98c83577b4e20008976a879aece6d2f8f2851c58e59bd"
+    },
+    {
+      "path": "fleet/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "config/security_headers.py",
+      "sha256": "0340998bb968f7b9e6cddf96cd5ed2edc0337b2e714a1adf7b763792c4e9779f"
+    },
+    {
+      "path": "config/wsgi.py",
+      "sha256": "584e01945c864cac6f342d1e756ec482fb8e220c0f58794f75ed4b5e3203d9a2"
+    },
+    {
+      "path": "config/urls.py",
+      "sha256": "2ccfa4be9ab54f55d4dd1e19db126b17f062572dced4da605f8a419bdff5e5f6"
+    },
+    {
+      "path": "config/settings.py",
+      "sha256": "bc735c24c05eea2c3db8176b99edfe6c749a1ab97048d4ce17579dd6e898efa5"
+    },
+    {
+      "path": "config/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "direct_calls": []
+}

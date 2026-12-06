@@ -1,0 +1,1455 @@
+{
+  "started_at": "2026-12-06T15:34:44.406727+00:00",
+  "source": {
+    "commit": "296214b73e53762f273c7d385d8e71e95a18af37",
+    "working_tree": [],
+    "source_sha256": "fcbcf05df3f7ec78a0c3781ca68e2844c36a8b5c6e88eec6fffc32965c75a4d0",
+    "hash_normalization": "text line endings normalized to LF",
+    "files": {
+      ".dockerignore": "710334f5137c587617cf53bbbbbe8a25636e8b07a146b1e4e0dfd7d0b13a638c",
+      ".github/workflows/verification.yml": "d8ea4b003419082d290985a1c0c88a1ae86497643386bdeee0c5c4a16161e362",
+      ".gitleaks.toml": "6080d412cca4728ee8b9b4876cbb7504c9187415e7e66b77d8fada7955ce9488",
+      "Dockerfile": "5edba9bd6b0e8c68bcd5f4edcaaa7da34a4950181648e7f9690f8860f2401642",
+      "compose.yaml": "77a085d4d4f586cc988b15c67337ea2f5c328578ab0a92bc09bb0a92392ad9d3",
+      "config/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "config/security_headers.py": "0340998bb968f7b9e6cddf96cd5ed2edc0337b2e714a1adf7b763792c4e9779f",
+      "config/settings.py": "bc735c24c05eea2c3db8176b99edfe6c749a1ab97048d4ce17579dd6e898efa5",
+      "config/test_settings.py": "854bc50cfc2d0407ad5d71b6e2eb115efb5c38c20c35adee2de00bd42d48d08e",
+      "config/urls.py": "2ccfa4be9ab54f55d4dd1e19db126b17f062572dced4da605f8a419bdff5e5f6",
+      "config/wsgi.py": "584e01945c864cac6f342d1e756ec482fb8e220c0f58794f75ed4b5e3203d9a2",
+      "fleet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fleet/access.py": "8fc16c3281c4903598720f62828f9961b11aaec914a98092f6d8922851b6fd87",
+      "fleet/accounts.py": "3dfa053ef4d2c818419dadd36a2b7b3e93ca84b8f38d128a3da4ff73b5df8dda",
+      "fleet/booking_forms.py": "8da8c2f40762f6b5e9edc2d2824bd2e18476242eb2340c428ee4282c82577281",
+      "fleet/booking_services.py": "aef91e66fb862919664e45373f6043f7eab788b166c90fa63c2dbf0ad194d753",
+      "fleet/booking_views.py": "4c3406a234793e24f1567e9c518ac572abdda94024cbc5550491aa4d96483149",
+      "fleet/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fleet/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fleet/management/commands/create_demo_user.py": "3f8e46770cd2d4988a811a2cbe5ca746813d119fe41da9730a6992a085ed1d0f",
+      "fleet/management/commands/seed_m3_demo.py": "5055e8c36e77964e92a98c83577b4e20008976a879aece6d2f8f2851c58e59bd",
+      "fleet/migrations/0001_initial.py": "09adf25d5c8b956d89296f7d84d594ca6e95aa671a92ee2df85dd050467c3ad3",
+      "fleet/migrations/0002_loginattempt.py": "f71622035ad907610a47bde8961ff68d2917bc599d879455742166650c71f17f",
+      "fleet/migrations/0003_car_odometer_car_status_booking_auditevent_rental_and_more.py": "b592ceb07f9b5f2a1fa874f72e4a43c2c5a8d74a7e5871a8d5007a9a90be4f5d",
+      "fleet/migrations/0004_audit_car_changes.py": "7fb762a4ca13a3148076e603d10abd157490ce02496a8e8d86bf1a04bcc54346",
+      "fleet/migrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fleet/models.py": "6b73dd9f55ab6f5b9c3260f5d23d2d50a295d2c8d3018049fa7d5ca3fe89e853",
+      "fleet/rental_forms.py": "0cd3e7b1c70793265bf86dd1187963d5af8149717af9da478d0a2b2124329e97",
+      "fleet/rental_services.py": "b5b00d20826aadfb0c8fcd31823c0527445f14a8276d10c926604f00eea5c18c",
+      "fleet/rental_views.py": "abfbb9bba3271b7748d4e043f2f35812941bc786bc739ad6e2fae407a9a2d234",
+      "fleet/templates/fleet/account.html": "24988e24d2084df34ecce90babbb14e01b9df173e3391b9ff8e19a3b6db8a6d8",
+      "fleet/templates/fleet/booking_cancel.html": "67aab0cead648d08538a8e4e11c0466cbcceb88aa504db20eadb236b00e6bcc3",
+      "fleet/templates/fleet/booking_create.html": "da999763caf52129ce8c9d521cf438ea06a01cf1a4d02f9f2850f1f45b098950",
+      "fleet/templates/fleet/booking_detail.html": "bb08defe0de86a5cf5bbe40c280243e5683b61ede04cf6ade8aec43f1ef9c89b",
+      "fleet/templates/fleet/booking_search.html": "12ce51df986e30dc4e1fe2258aead16dbe1d625492c9f96c7f04ac8467f3c9ea",
+      "fleet/templates/fleet/bookings.html": "1abb534988acebee7fbf01ec82c3b2fe922b7dcfd95b1a05ce5843b8a314a219",
+      "fleet/templates/fleet/car_status.html": "b56ec2b5d0e35866522a06acdab789e94e15fe5b87a5c4354952a996eeeb58c8",
+      "fleet/templates/fleet/catalog.html": "596fd2769dc44af82cdd60ecff682c38c43893b4481db622678d83528691c407",
+      "fleet/templates/fleet/dispatcher.html": "f3e42f50496355d1cc8f96157fd76c1c1d9ac912dea775f085f068e50f9b7e07",
+      "fleet/templates/fleet/dispatcher_bookings.html": "06f1526ed94650fbc945fa2b2c4663ca311194b839ebcbd5fe131e84bd36cb08",
+      "fleet/templates/fleet/login.html": "fb4bd1b0ccee0619e5fdf296949c5029cba95f7934723dd0617a4389c27bef08",
+      "fleet/templates/fleet/rental_detail.html": "84c0cf44aad28ed8b15d582c3fac555cd0c90c51832fc4e1985e0e4ed32fcf1d",
+      "fleet/templates/fleet/rental_form.html": "21b94a5759a18e54bc66a191686625825af58648fe70af8bd50e2800d79e2222",
+      "fleet/templates/fleet/rental_start.html": "006fcb16459b4a1b3ab218f8d70069f11a3493cd8cd7217e6bc8c4fe6d1331b6",
+      "fleet/test_accounts.py": "5b2fcf2a020cf5a8481cac6adebe54e285cb070a0692b1fde8ec45c1d6b146d4",
+      "fleet/test_bookings.py": "e1f93a94d582e7023479179081840c24f13124db1bdc2e513a3ed174e7a05960",
+      "fleet/test_car_status.py": "2c9927a31972d75b2e36b4e98cd22ab42cf015410569a0c87bed6d5fb63f158e",
+      "fleet/test_rentals.py": "65bc91b944b41d11581072d142cb8b9c85d5c7d53eb00280716b29cdae97d694",
+      "fleet/tests.py": "2ffa5b87703953e4231df297c8cc52a372e82248e80d1f155debfe891437f1be",
+      "fleet/views.py": "26495aea4baffab8d720a335b87d9ddbb01994a66a556570eda887c9eb7dbb71",
+      "manage.py": "2a775e670dc018ee0e8aaca8ef19ccbad5321358674694530a346222ad2c0f44",
+      "requirements-security.txt": "fe4459c7b51826dfbc77659e7e61905056540169266cd0b58537c915527b5718",
+      "requirements.in": "75eb653524af44fd286cbe65e7151e95db5c97e99f21b3b174c4d192309da7fa",
+      "requirements.txt": "220fbf78d27d8406a09e3104053fac2931731d1c7daac4d3f5bf4f06c071fa0c",
+      "scripts/dast.py": "8ec27e8316d10eee24a44d97aca21027c4825f552421abcfa4681550665a9dce",
+      "scripts/evidence.py": "9348eee927bfe1e75f32e10c04684ded7b09af63fc9fc55f95d4762fcc94f9b7",
+      "scripts/verify_m2_security.py": "8dca6dc2169ef9c036ce270cc08b9d9be9d003ceddda0fc65e4c6e6abb522469",
+      "scripts/verify_m3.py": "f73a9fd5edb939829253e56c31285ac44aab900258cfa6f0f2045724d98a4732",
+      "zap/scope.json": "43f6ba1318c3585498be289da310e7bc49b89c6e9917ecfa09dc0076f434dc9f"
+    }
+  },
+  "app_image": "sha256:098d90360a46a462c4fa8f3e94609cecb721d888ce91d5fcf1c6fdbb7c99a949",
+  "scanner_image": "ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+  "scope": {
+    "target": "http://app:8000",
+    "purpose": "M2/M3 local training stand only",
+    "roles": [
+      "anonymous",
+      "client_a",
+      "client_b",
+      "dispatcher"
+    ],
+    "paths": [
+      "/",
+      "/health/",
+      "/login/",
+      "/logout/",
+      "/account/",
+      "/dispatcher/",
+      "/dispatcher/cars/[0-9]+/status/",
+      "/bookings/",
+      "/bookings/search/(\\?start=[0-9TA%:-]+&end=[0-9TA%:-]+)?",
+      "/bookings/new/[0-9]+/(\\?start=[0-9TA%:-]+&end=[0-9TA%:-]+)?",
+      "/bookings/[0-9]+/",
+      "/bookings/[0-9]+/cancel/",
+      "/dispatcher/bookings/",
+      "/dispatcher/bookings/[0-9]+/cancel/",
+      "/bookings/[0-9]+/start/",
+      "/rentals/[0-9]+/",
+      "/rentals/[0-9]+/return/",
+      "/rentals/[0-9]+/confirm/"
+    ],
+    "limits": [
+      "Passive scan only",
+      "No spider or fuzzing",
+      "Only explicit listed routes",
+      "Booking and rental operations use this run's new fixture records only",
+      "Training data only",
+      "No TLS assessment on localhost"
+    ]
+  },
+  "mode": "passive; explicit authenticated HTTP requests; no active scan",
+  "scanner_version": {
+    "version": "2.17.1"
+  },
+  "coverage": [
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/health/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/account/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/dispatcher/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/bookings/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/login/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/login/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/account/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/login/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/login/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/account/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/login/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/login/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/account/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/10/start/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/10/start/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/10/start/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/bookings/10/start/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/dispatcher/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/10/start/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/10/start/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/rentals/4/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/rentals/4/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/rentals/4/return/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/4/confirm/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/rentals/4/confirm/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/4/confirm/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/rentals/4/return/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/4/return/",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/4/return/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/4/return/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/4/return/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/rentals/4/return/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/dispatcher/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/rentals/4/confirm/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/4/confirm/",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/4/confirm/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/4/confirm/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/rentals/4/confirm/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/rentals/4/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/rentals/4/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/bookings/search/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/bookings/new/4/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-06T17%3A34&end=2026-12-06T18%3A34",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/new/4/?start=2026-12-06T17%3A34&end=2026-12-06T18%3A34",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/bookings/new/4/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/new/4/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-06T17%3A34&end=2026-12-06T18%3A34",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-06T18%3A34&end=2026-12-06T17%3A34",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/new/4/",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/new/4/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/11/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/11/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/11/cancel/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/bookings/11/cancel/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/bookings/11/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/11/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/new/4/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-06T17%3A34&end=2026-12-06T18%3A34",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/11/cancel/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/11/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/11/cancel/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/11/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/11/cancel/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/11/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/bookings/11/cancel/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/search/?start=2026-12-06T17%3A34&end=2026-12-06T18%3A34",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "POST",
+      "path": "/bookings/new/4/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/12/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/bookings/12/",
+      "status": 404,
+      "expected": 404,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/dispatcher/bookings/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/dispatcher/bookings/12/cancel/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/dispatcher/bookings/12/cancel/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/dispatcher/bookings/12/cancel/",
+      "status": 400,
+      "expected": 400,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/12/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/dispatcher/bookings/12/cancel/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/12/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/dispatcher/bookings/12/cancel/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_b",
+      "method": "GET",
+      "path": "/bookings/12/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "POST",
+      "path": "/dispatcher/bookings/12/cancel/",
+      "status": 409,
+      "expected": 409,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/dispatcher/cars/4/status/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/dispatcher/cars/4/status/",
+      "status": 403,
+      "expected": 403,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "dispatcher",
+      "method": "GET",
+      "path": "/dispatcher/cars/4/status/",
+      "status": 200,
+      "expected": 200,
+      "content_checked": true,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "POST",
+      "path": "/logout/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    },
+    {
+      "role": "client_a",
+      "method": "GET",
+      "path": "/account/",
+      "status": 302,
+      "expected": 302,
+      "content_checked": false,
+      "passed": true
+    }
+  ],
+  "proxied_messages": {
+    "numberOfMessages": "112"
+  },
+  "observed_urls": {
+    "urls": [
+      "http://app:8000",
+      "http://app:8000/",
+      "http://app:8000/account",
+      "http://app:8000/account/",
+      "http://app:8000/bookings",
+      "http://app:8000/bookings/",
+      "http://app:8000/bookings/10",
+      "http://app:8000/bookings/10/start",
+      "http://app:8000/bookings/10/start/",
+      "http://app:8000/bookings/11",
+      "http://app:8000/bookings/11/",
+      "http://app:8000/bookings/11/cancel",
+      "http://app:8000/bookings/11/cancel/",
+      "http://app:8000/bookings/12",
+      "http://app:8000/bookings/12/",
+      "http://app:8000/bookings/new",
+      "http://app:8000/bookings/new/4",
+      "http://app:8000/bookings/new/4/",
+      "http://app:8000/bookings/new/4/?start=2026-12-06T17%3A34&end=2026-12-06T18%3A34",
+      "http://app:8000/bookings/search",
+      "http://app:8000/bookings/search/",
+      "http://app:8000/bookings/search/?start=2026-12-06T17%3A34&end=2026-12-06T18%3A34",
+      "http://app:8000/dispatcher",
+      "http://app:8000/dispatcher/",
+      "http://app:8000/dispatcher/bookings",
+      "http://app:8000/dispatcher/bookings/",
+      "http://app:8000/dispatcher/bookings/12",
+      "http://app:8000/dispatcher/bookings/12/cancel",
+      "http://app:8000/dispatcher/bookings/12/cancel/",
+      "http://app:8000/dispatcher/cars",
+      "http://app:8000/dispatcher/cars/4",
+      "http://app:8000/dispatcher/cars/4/status",
+      "http://app:8000/dispatcher/cars/4/status/",
+      "http://app:8000/health",
+      "http://app:8000/health/",
+      "http://app:8000/login",
+      "http://app:8000/login/",
+      "http://app:8000/logout",
+      "http://app:8000/logout/",
+      "http://app:8000/rentals",
+      "http://app:8000/rentals/4",
+      "http://app:8000/rentals/4/",
+      "http://app:8000/rentals/4/confirm",
+      "http://app:8000/rentals/4/confirm/",
+      "http://app:8000/rentals/4/return",
+      "http://app:8000/rentals/4/return/"
+    ]
+  },
+  "passive_rules": {
+    "scanners": [
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Vulnerable JS Library (Powered by Retire.js)",
+        "id": "10003",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "WSDL File Detection",
+        "id": "90030",
+        "enabled": "true",
+        "quality": "beta",
+        "status": "beta"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Anti-clickjacking Header",
+        "id": "10020",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Application Error Disclosure",
+        "id": "90022",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Big Redirect Detected (Potential Sensitive Information Leak)",
+        "id": "10044",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Re-examine Cache-control Directives",
+        "id": "10015",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Charset Mismatch",
+        "id": "90011",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "id": "10038",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "CSP",
+        "id": "10055",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Content-Type Header Missing",
+        "id": "10019",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Cookie No HttpOnly Flag",
+        "id": "10010",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Loosely Scoped Cookie",
+        "id": "90033",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Cookie without SameSite Attribute",
+        "id": "10054",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Cookie Without Secure Flag",
+        "id": "10011",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Cross-Domain Misconfiguration",
+        "id": "10098",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Cross-Domain JavaScript Source File Inclusion",
+        "id": "10017",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Absence of Anti-CSRF Tokens",
+        "id": "10202",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Directory Browsing",
+        "id": "10033",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Hash Disclosure",
+        "id": "10097",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Heartbleed OpenSSL Vulnerability (Indicative)",
+        "id": "10034",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "In Page Banner Information Leak",
+        "id": "10009",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Private IP Disclosure",
+        "id": "2",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Session ID in URL Rewrite",
+        "id": "3",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Information Disclosure - Debug Error Messages",
+        "id": "10023",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Information Disclosure - Sensitive Information in URL",
+        "id": "10024",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Information Disclosure - Sensitive Information in HTTP Referrer Header",
+        "id": "10025",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Information Disclosure - Suspicious Comments",
+        "id": "10027",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Weak Authentication Method",
+        "id": "10105",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "HTTP to HTTPS Insecure Transition in Form Post",
+        "id": "10041",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "HTTPS to HTTP Insecure Transition in Form Post",
+        "id": "10042",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Insecure JSF ViewState",
+        "id": "90001",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Java Serialization Object",
+        "id": "90002",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Reverse Tabnabbing",
+        "id": "10108",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Secure Pages Include Mixed Content",
+        "id": "10040",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Modern Web Application",
+        "id": "10109",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "PII Disclosure",
+        "id": "10062",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Script Served From Malicious Domain (polyfill)",
+        "id": "10115",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Retrieved from Cache",
+        "id": "10050",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "HTTP Server Response Header",
+        "id": "10036",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Server Side Technology Version with Known Vulnerabilities",
+        "id": "20020",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Strict-Transport-Security Header",
+        "id": "10035",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Sub Resource Integrity Attribute Missing",
+        "id": "90003",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Timestamp Disclosure",
+        "id": "10096",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "User Controllable Charset",
+        "id": "10030",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Cookie Poisoning",
+        "id": "10029",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "User Controllable HTML Element Attribute (Potential XSS)",
+        "id": "10031",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "User Controllable JavaScript Event (XSS)",
+        "id": "10043",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Off-site Redirect",
+        "id": "10028",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Username Hash Found",
+        "id": "10057",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Viewstate",
+        "id": "10032",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "X-AspNet-Version Response Header",
+        "id": "10061",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "X-Backend-Server Header Information Leak",
+        "id": "10039",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "X-ChromeLogger-Data (XCOLD) Header Information Leak",
+        "id": "10052",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "X-Content-Type-Options Header Missing",
+        "id": "10021",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "X-Debug-Token Information Leak",
+        "id": "10056",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+        "id": "10037",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "ZAP is Out of Date",
+        "id": "10116",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Script Passive Scan Rules",
+        "id": "50001",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Authentication Request Identified",
+        "id": "10111",
+        "enabled": "true",
+        "quality": "beta",
+        "status": "beta"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Session Management Response Identified",
+        "id": "10112",
+        "enabled": "true",
+        "quality": "beta",
+        "status": "beta"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Verification Request Identified",
+        "id": "10113",
+        "enabled": "true",
+        "quality": "beta",
+        "status": "beta"
+      },
+      {
+        "alertThreshold": "DEFAULT",
+        "name": "Stats Passive Scan Rule",
+        "id": "50003",
+        "enabled": "true",
+        "quality": "release",
+        "status": "release"
+      }
+    ]
+  },
+  "status": "passed",
+  "completed_at": "2026-12-06T15:35:02.175621+00:00",
+  "alerts_count": 52
+}
