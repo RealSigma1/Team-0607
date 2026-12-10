@@ -29,7 +29,7 @@ class SignInForm(AuthenticationForm):
 
 
 def authenticate_with_limit(request, username, password):
-    key = salted_hmac("drivepoint.login.attempt", username.casefold(), algorithm="sha256").hexdigest()
+    key = salted_hmac("drivepoint.login.attempt", username, algorithm="sha256").hexdigest()
     with transaction.atomic():
         attempt, _ = LoginAttempt.objects.select_for_update().get_or_create(
             key=key, defaults={"window_started_at": timezone.now}

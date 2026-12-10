@@ -1,3 +1,5 @@
+from datetime import timezone
+
 from django import forms
 
 from .booking_services import BookingError, validate_interval
@@ -12,6 +14,10 @@ class IntervalForm(forms.Form):
     def clean(self):
         data = super().clean()
         if "start" in data and "end" in data:
+            for name in ("start", "end"):
+                value = data[name].astimezone(timezone.utc)
+                if value.second or value.microsecond:
+                    raise forms.ValidationError("Укажите начало и окончание с точностью до минуты (UTC), без секунд.")
             try:
                 validate_interval(data["start"], data["end"])
             except BookingError as error:

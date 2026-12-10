@@ -37,6 +37,19 @@ class AccountTests(TestCase):
         self.client.force_login(self.operator)
         self.assertContains(self.client.get(url), "Раздел диспетчера")
 
+    def test_case_distinct_accounts_have_independent_login_limits(self):
+        other = get_user_model().objects.create_user("CUSTOMER", password=self.password)
+        other.groups.add(Group.objects.get(name=CLIENT_GROUP))
+        for _ in range(5):
+            self.assertEqual(self.sign_in(Client(), "customer", "wrong").status_code, 200)
+
+        other_client = Client()
+        self.assertRedirects(self.sign_in(other_client, "CUSTOMER", self.password), reverse("account"))
+        self.assertEqual(other_client.session["_auth_user_id"], str(other.pk))
+        blocked_client = Client()
+        self.assertEqual(self.sign_in(blocked_client, "customer", self.password).status_code, 200)
+        self.assertNotIn("_auth_user_id", blocked_client.session)
+
     def test_logout_requires_csrf_and_invalidates_the_server_session(self):
         client = Client(enforce_csrf_checks=True)
         login_url = reverse("login")
