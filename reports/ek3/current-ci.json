@@ -1,0 +1,116 @@
+{
+  "submission_ref": "refs/tags/ek3",
+  "tested_source_commit": "36650113cc12ca43c285dd7dcd380d730459e2af",
+  "source_fingerprint_sha256": "e2f07225f79b0c31232a874281193f300d39294b96987d490e2c448a55f4386b",
+  "reference_run": "https://github.com/RealSigma1/Team-0607/actions/runs/48782000863",
+  "artifact_url": "https://github.com/RealSigma1/Team-0607/actions/runs/48782000863/artifacts/16520842881",
+  "artifact_name": "drivepoint-verification-48782000863-1",
+  "artifact_layout": "Paths below are relative to the artifact ZIP root.",
+  "binding": "This run verifies the code and build inputs. The annotated ek3 tag identifies the separate final CI run for the exact submitted commit and that run's own container image.",
+  "image_id": "sha256:0ddc24ee2969f65c0cdebaecb20c81831216661580e87bf815f8b50377253c80",
+  "trivy_image_config_digest": "sha256:ff3b18006600791cb394232e2ce1bc6d3e0f1bf7e871b9ab0cb19d520ad816a3",
+  "results": {
+    "postgresql": {
+      "count": 68,
+      "skipped": 0
+    },
+    "verification_script": {
+      "count": 1,
+      "skipped": 0
+    },
+    "dast_http_assertions": 87,
+    "dast_alerts": {
+      "Low": 28,
+      "Informational": 24
+    },
+    "sast_findings": 0,
+    "sca_known_vulnerabilities": 0,
+    "secret_findings_files": 0,
+    "secret_findings_history": 0,
+    "trivy_records": {
+      "LOW": 68,
+      "HIGH": 47,
+      "MEDIUM": 55,
+      "UNKNOWN": 18,
+      "CRITICAL": 0
+    },
+    "trivy_high_with_fixed_version": 0,
+    "trivy_high_unique": 11,
+    "trivy_high_set_matches_previous_triage": true
+  },
+  "primary_reports": [
+    {
+      "path": "checked-commit.txt",
+      "sha256": "45032950d09d4691f6359c38a7b6497e6b20056fe2a9ba155d5524740a879288"
+    },
+    {
+      "path": "image-id.txt",
+      "sha256": "49b86fe5f1fd1bab2cadde2d1b4d5ebc171bb1b895de01e5dec0936293177f27"
+    },
+    {
+      "path": "health.json",
+      "sha256": "127ed18469cc0be97f8e73dee3c9a38c6039eeb9043eee648ac7d871a00a214b"
+    },
+    {
+      "path": "migrations.log",
+      "sha256": "a2bfa7b376c38062f77ce2b1e703876aaa04662f96355cdf5dc9d0d075302b05"
+    },
+    {
+      "path": "tests.log",
+      "sha256": "992e1675e565d0c81e5c4bdf4f5e26b34095abd5ad0bfc32f7991d0379835859"
+    },
+    {
+      "path": "script-tests.log",
+      "sha256": "cd94370a413310203fd38712eb5b54ab69a5ff6e72aab7db5d141facd148fc92"
+    },
+    {
+      "path": "gitleaks-version.txt",
+      "sha256": "e9df0c68c025b49ea839a668e69fd941153df2adf86b6e780c7b18285c0fdf1d"
+    },
+    {
+      "path": "secrets-files.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "secrets-history.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "trivy-version.txt",
+      "sha256": "ea3524df63e27041d6b4a85932a889aba8e3cd3cc2ee01404822111bb673e17c"
+    },
+    {
+      "path": "image-scan.json",
+      "sha256": "0fa0be3113d69593e9310ded7b78e3c31b2e7f7a0b254570dbb75be6881dc150"
+    },
+    {
+      "path": "dast/run.json",
+      "sha256": "e42994a9436a9007d0bdecbfb0d26a3131e2ba0cb8161bcee975addfd9183fde"
+    },
+    {
+      "path": "dast/zap-alerts.json",
+      "sha256": "4728370b0a8210dc66485fee073ee847776aa4fab9c30386f40bf9aa6cfe8382"
+    },
+    {
+      "path": "m2-security/run.json",
+      "sha256": "5db91c74a17e799fa474cd279392e028adbf92256c288e8c65ff01ad439d8570"
+    },
+    {
+      "path": "m2-security/sast.json",
+      "sha256": "8ff63761ada99bb1d1e641285c279cc897c765193c2b87d8211390319ee0b45a"
+    },
+    {
+      "path": "m2-security/sca.json",
+      "sha256": "e815e3885d6f8fcceb06906ca30f8afca37b46905d69624081f3f906534997ed"
+    },
+    {
+      "path": "m2-security/application.cdx.json",
+      "sha256": "584b44b93d2a634dd559ae4c3cd813351b791468c197038a7a15f19744145e92"
+    },
+    {
+      "path": "m2-security/inventory-check.json",
+      "sha256": "92d9f2038f226136ed41107d57e3ad7c3406a12ebe5619345ba8a3085baf9d1b"
+    }
+  ],
+  "historical_baseline": "reports/ek3/candidate.json"
+}
