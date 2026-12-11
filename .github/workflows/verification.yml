@@ -32,6 +32,7 @@ jobs:
           docker image inspect "$(docker compose images -q app)" --format '{{.Id}}' > evidence/image-id.txt
       - name: Run Django checks and tests with PostgreSQL
         run: |
+          python3 -m unittest discover -s scripts -p 'test_*.py' -v 2>&1 | tee evidence/script-tests.log
           docker compose exec -T app python manage.py check 2>&1 | tee evidence/django-check.log
           docker compose exec -T app python manage.py makemigrations --check --dry-run 2>&1 | tee evidence/migrations.log
           docker compose exec -T app python manage.py test -v 2 2>&1 | tee evidence/tests.log

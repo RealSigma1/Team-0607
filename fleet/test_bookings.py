@@ -219,6 +219,41 @@ class BookingServiceTests(BookingFixture, TestCase):
 
 
 class BookingHttpTests(BookingFixture, TestCase):
+    def subminute_intervals(self):
+        from datetime import timezone as datetime_timezone
+
+        offset_start = self.start.astimezone(datetime_timezone(timedelta(seconds=30))).replace(second=0)
+        return [
+            (self.start.replace(second=10), self.start.replace(second=20)),
+            (self.start.replace(microsecond=1), self.end),
+            (offset_start, offset_start + timedelta(hours=1)),
+        ]
+
+    def test_search_rejects_subminute_intervals_before_offering_cars(self):
+        self.client.force_login(self.owner)
+        before = self.state()
+        for start, end in self.subminute_intervals():
+            with self.subTest(start=start, end=end):
+                response = self.client.get(reverse("booking-search"), {
+                    "start": start.isoformat(), "end": end.isoformat(),
+                })
+                self.assertEqual(response.status_code, 400)
+                self.assertContains(response, "точностью до минуты", status_code=400)
+                self.assertNotIn("choices", response.context)
+                self.assertEqual(self.state(), before)
+
+    def test_creation_rejects_subminute_intervals_without_writes(self):
+        self.client.force_login(self.owner)
+        before = self.state()
+        for start, end in self.subminute_intervals():
+            with self.subTest(start=start, end=end):
+                response = self.client.post(reverse("booking-create", args=[self.car.pk]), {
+                    "start": start.isoformat(), "end": end.isoformat(),
+                })
+                self.assertEqual(response.status_code, 400)
+                self.assertContains(response, "точностью до минуты", status_code=400)
+                self.assertEqual(self.state(), before)
+
     def test_search_normalizes_explicit_offset_to_the_utc_confirmation_form(self):
         from datetime import timezone as datetime_timezone
         from urllib.parse import parse_qs, urlsplit
