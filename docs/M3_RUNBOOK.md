@@ -37,7 +37,6 @@ docker compose -p drivepoint exec app python manage.py seed_m3_demo
 
 Если порты заняты, перед запуском задайте `DRIVEPOINT_HTTP_PORT` и
 `DRIVEPOINT_DB_PORT` в окружении. DAST обращается к `app:8000` внутри сети Compose.
-Публичное размещение этого учебного `runserver` не предусмотрено.
 
 ## Показ за две минуты
 
